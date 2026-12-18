@@ -674,6 +674,35 @@ button{font-family:inherit;cursor:pointer}
 #lever .slot,#lever .arm{left:27%}#lever .ltxt{padding-left:42px}
 #efig .etag{left:59%;width:190px;font-size:10.5px}
 #hand .card{width:186px;height:324px}.card .stampmark{top:132px}
+
+/* ===== v6 GLM glitch fixes ===== */
+#deckBtn{width:auto;padding:0 12px;font-size:13px;letter-spacing:.1em;font-weight:bold;color:var(--amber2)}
+#slam{left:30%;top:20%;width:140px;height:140px;margin:-70px 0 0 -70px}
+#slam .sj{font-size:46px}
+#efig .etag{left:38%;width:182px;bottom:4px}
+#ehpOrb{left:196px;bottom:14px}
+#turnstrip{top:-9px;padding:4px 18px;font-size:15.5px}
+#hand{gap:7px;padding:0 12px}
+#hand .card{width:184px}
+#log{justify-content:flex-end}
+.logline{display:none;font-size:14.5px;line-height:1.38;padding:6px 0}
+.logline:nth-last-child(-n+6){display:block}
+.logline:nth-last-child(6){opacity:.34}.logline:nth-last-child(5){opacity:.48}
+.logline:nth-last-child(4){opacity:.62}.logline:nth-last-child(3){opacity:.76}
+.logline:nth-last-child(2){opacity:.9}.logline:nth-last-child(1){opacity:1}
+.logline .lt{font-family:Georgia,serif;letter-spacing:.08em;text-transform:uppercase;font-size:11.5px}
+.ecard .cart{height:68px;background:linear-gradient(160deg,#33549c,#1b2f66 72%,#12224e)!important}
+.ecard .cart svg g{stroke:#ffe9b8;stroke-width:6}
+.ecard .ctext{min-height:28px}
+.ecard .nexttag{bottom:6px;left:50%;transform:translateX(-50%) rotate(-2deg)}
+#titleScr .foot{position:absolute;left:50%;transform:translateX(-50%);bottom:16px;margin:0;white-space:nowrap;z-index:6}
+.endscene svg{height:104px}
+.featcard .card{zoom:.58}
+.featcard .ped{width:196px}
+#turnstrip{top:-6px}
+#log{justify-content:space-evenly}
+.logline{font-size:13.8px;line-height:1.34;padding:4px 0}
+.ledger{font-size:14.8px;line-height:1.34;padding:8px 24px}
 </style>
 </head>
 <body>
@@ -687,7 +716,7 @@ button{font-family:inherit;cursor:pointer}
     <div id="track"></div>
     <div id="scorebox"><div class="sc" id="scoreNum">0</div><div class="lb">PASSENGERS SERVED<br><span id="bestNum"></span></div></div>
     <div id="topbtns">
-      <button class="iconbtn" id="deckBtn" title="View deck (D)">▦</button>
+      <button class="iconbtn" id="deckBtn" title="View deck (D)">DECK</button>
       <button class="iconbtn" id="helpBtn" title="How to play (?)">?</button>
       <button class="iconbtn" id="muteBtn" title="Sound (M)">♪</button>
     </div>
@@ -802,7 +831,7 @@ button{font-family:inherit;cursor:pointer}
 <linearGradient id="tbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31487a"/><stop offset="1" stop-color="#14224a"/></linearGradient></defs>
 <rect width="1600" height="1000" fill="url(#tsky)"/>
 <g fill="#fff3d6"><circle cx="140" cy="90" r="3"/><circle cx="360" cy="150" r="2.4"/><circle cx="620" cy="70" r="3"/><circle cx="900" cy="130" r="2.2"/><circle cx="1180" cy="80" r="3"/><circle cx="1420" cy="170" r="2.4"/><circle cx="240" cy="240" r="2"/><circle cx="760" cy="210" r="2"/><circle cx="1320" cy="260" r="2"/></g>
-<circle cx="1408" cy="128" r="62" fill="#f6ecd4"/><circle cx="1384" cy="112" r="54" fill="#16264e" opacity=".28"/>
+<circle cx="1472" cy="108" r="54" fill="#f6ecd4"/><circle cx="1450" cy="94" r="47" fill="#16264e" opacity=".28"/>
 <path d="M0 560 L240 360 L430 520 L640 330 L880 540 L1080 380 L1300 540 L1600 400 L1600 1000 L0 1000Z" fill="#1a2c58"/>
 <path d="M0 640 L300 480 L560 620 L860 470 L1160 630 L1600 510 L1600 1000 L0 1000Z" fill="#122046"/>
 <g fill="#0a1838"><path d="M90 700 l34-120 34 120Z"/><path d="M170 720 l28-96 28 96Z"/><path d="M1330 710 l36-128 36 128Z"/><path d="M1430 730 l28-98 28 98Z"/><path d="M60 740 l26-88 26 88Z"/><path d="M1500 750 l30-104 30 104Z"/></g>
@@ -810,7 +839,7 @@ button{font-family:inherit;cursor:pointer}
 <path d="M0 830 Q800 760 1600 840 L1600 1000 L0 1000Z" fill="#eef5fc"/>
 <g stroke="#8a93c4" stroke-width="7"><path d="M-40 900 L1640 838"/><path d="M-40 946 L1640 884"/></g>
 <g stroke="#5a4632" stroke-width="9"><path d="M120 884 l-8 58 M330 876 l-8 58 M540 868 l-8 58 M750 860 l-8 58 M960 852 l-8 58 M1170 844 l-8 58 M1380 836 l-8 58"/></g>
-<polygon points="1052,612 1600,540 1600,760 1052,700" fill="url(#tbeam)"/>
+<polygon points="1058,628 1600,576 1600,724 1058,682" fill="url(#tbeam)" opacity=".5"/><circle cx="1046" cy="652" r="86" fill="#ffe9b8" opacity=".34"/><circle cx="1046" cy="652" r="52" fill="#ffe9b8" opacity=".4"/>
 <g><rect x="118" y="596" width="300" height="150" rx="16" fill="url(#tbody)" stroke="#0a1430" stroke-width="6"/>
 <rect x="438" y="596" width="300" height="150" rx="16" fill="url(#tbody)" stroke="#0a1430" stroke-width="6"/>
 <path d="M108 596 Q270 552 428 596Z" fill="#0e1a3e"/><path d="M428 596 Q590 552 748 596Z" fill="#0e1a3e"/>
@@ -1270,7 +1299,7 @@ function clockStr(){const m=((G.clock%1440)+1440)%1440;
   return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function log(html,cls){const el=document.createElement('div');
   el.className='logline '+(cls||'');
-  el.innerHTML=`<span class="lt">${clockStr()}</span>${stripEmoji(html)}`;
+  el.innerHTML=`<span class="lt">Station ${G.station+1} · Turn ${G.turn}</span>${stripEmoji(html)}`;
   const box=$('log');box.appendChild(el);
   while(box.children.length>60)box.removeChild(box.firstChild);
   box.scrollTop=box.scrollHeight}
@@ -1642,12 +1671,12 @@ function showReward(fixed){
    <div style="font-size:15px;margin-top:8px">${routeLine()}</div>
    <div class="choices">
      ${choices.map((id,i)=>`<div class="choicewrap">${cardHTML(inst(id),{key:i+1,attrs:`data-reward="${id}"`})}
-       <div class="cap">${CARDS[id].r.toUpperCase()} · ${CARDS[id].t.toUpperCase()}</div></div>`).join('')}
+</div>`).join('')}
      ${keep?`<div class="choicewrap"><div class="keepchoice" data-keep="${keep}">
        <div class="ki">${motifSVG(KEEP_MOTIF[keep])}</div><div class="kn">${KEEPS[keep].n}</div>
        <div class="kt">${KEEPS[keep].x}</div>
        <div class="cap" style="margin-top:10px">BONUS KEEPSAKE — click to take</div></div>
-       <div class="cap">KEEPSAKE 記念品</div></div>`:''}
+</div>`:''}
    </div>
    <div style="display:flex;gap:14px;justify-content:center;align-items:center;margin-top:10px">
      <button class="ghostbtn" id="skipBtn">Skip ticket · serve the crowd (+80 passengers)</button>
@@ -1740,7 +1769,7 @@ function victory(){
   G.screen='end';addScore(G.hp*10);saveBest();AU.whistle();setTimeout(()=>AU.chime(),350);
   log('<b>★ TERMINUS. Dawn over the snowfields; every passenger home.</b>','head');
   showSheet(`
-<div class="endscene"><svg viewBox="0 0 1240 292" preserveAspectRatio="xMidYMid slice">
+<div class="endscene"><svg viewBox="0 30 1240 190" preserveAspectRatio="xMidYMid slice">
 <defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ab8d8"/><stop offset=".55" stop-color="#f2c98a"/><stop offset="1" stop-color="#f6ecd4"/></linearGradient></defs>
 <rect width="1240" height="292" fill="url(#dawn)"/>
 <circle cx="1030" cy="86" r="52" fill="#fff3d6"/><circle cx="1030" cy="86" r="86" fill="#ffe9b8" opacity=".45"/>
@@ -1898,10 +1927,10 @@ function stageCover(){
   log('<span class="sys">Turn 4. Next: <b>💨 White Gust</b> — but the LETHAL tag says finish it now.</span>');
   render();$('banner').style.display='none';$('log').scrollTop=0;
   const slam=$('slam');slam.style.display='flex';
-  slam.style.left='25.5%';slam.style.top='29%';slam.style.width='96px';slam.style.height='96px';
+  slam.style.left='30%';slam.style.top='20%';slam.style.width='96px';slam.style.height='96px';
   slam.style.margin='-48px 0 0 -48px';slam.style.transform='rotate(-13deg)';
   slam.style.opacity='.94';slam.querySelector('.sj').style.fontSize='30px';slam.querySelector('.se').style.display='none';
-  [['-13',438,205,'#ff9a7d',54],['+11',226,430,'#8fe3da',36]].forEach(([t,x,y,c,s])=>{
+  [['-13',560,178,'#ff9a7d',54],['+11',268,404,'#8fe3da',36]].forEach(([t,x,y,c,s])=>{
     const el=document.createElement('div');el.className='floater';el.textContent=t;
     el.style.cssText=`left:${x}px;top:${y}px;color:${c};font-size:${s}px;animation:none;opacity:1`;
     $('floaters').appendChild(el)});
