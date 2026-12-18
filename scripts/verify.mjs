@@ -16,7 +16,7 @@ const browser = await puppeteer.launch({
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--force-device-scale-factor=1'],
 });
 const page = await browser.newPage();
-await page.setViewport({ width: 1600, height: 1000 });
+await page.setViewport({ width: 1280, height: 800 });
 const errors = [];
 page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
 page.on('pageerror', e => errors.push('pageerror: ' + e.message));
