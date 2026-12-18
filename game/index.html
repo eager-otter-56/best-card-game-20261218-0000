@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚂</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
 <title>The Night Conductor — 夜行列車の車掌</title>
 <!--
   THE NIGHT CONDUCTOR — an original deckbuilding card game.
@@ -321,7 +321,7 @@ button{font-family:inherit;cursor:pointer}
 .restchoice{width:300px;border-radius:14px;border:2.5px solid var(--line);cursor:pointer;
   background:linear-gradient(170deg,#252f5e,#171f49);padding:26px 22px;color:var(--cream);text-align:center}
 .restchoice:hover{border-color:var(--amber);transform:translateY(-8px)}
-.restchoice .ki{font-size:60px}.restchoice .kn{font-size:26px;font-weight:bold;margin:8px 0 6px}
+.restchoice .ki svg{width:130px;height:92px}.restchoice .kn{font-size:26px;font-weight:bold;margin:8px 0 6px}
 .restchoice .kt{font-size:16.5px;line-height:1.5;color:#c9d1f5}
 .ledger{margin:18px auto 6px;width:760px;text-align:left;font-size:18.5px;line-height:1.62;
   background:repeating-linear-gradient(180deg,rgba(251,243,221,.05) 0 31px,rgba(154,163,204,.16) 31px 32px);
@@ -579,6 +579,101 @@ button{font-family:inherit;cursor:pointer}
 #einfo{padding-bottom:52px;min-width:0;flex:1}
 .dbwhen{flex-basis:46px}.dbicon{font-size:19px}
 #hand .card .ctext{font-size:15px;padding-bottom:36px}
+
+/* ===== v5 illustrated, rival-grammar overhaul ===== */
+:root{--ink:#10162e;--indigo:#172248;--indigo2:#22305f;--night:#0a0f28;--amber:#e9a83e;--amber2:#ffd98a;--cream:#f7ecd2;--paper:#fbf3dd;--verm:#c93a2e;--verm2:#e4573d;--teal:#2f8f86;--plum:#5b4370;--mut:#a7b0d4;--line:#46538c}
+#stage{background:radial-gradient(900px 500px at 74% 12%,#29466e 0%,transparent 58%),radial-gradient(700px 520px at 12% 70%,#4a3018 0%,transparent 56%),linear-gradient(180deg,#131d45,#0b112e 58%,#080d24)}
+.panel{background:linear-gradient(180deg,rgba(31,40,82,.96),rgba(19,26,58,.97));border-color:#4a568e}
+#route{top:8px;height:64px;padding:0 16px}#route .brand{font-size:17px}.stn .nm{font-size:11.5px}.stn .tm{font-size:10.5px}.stn .dot{width:23px;height:23px;line-height:18px;margin-top:5px}#scorebox .sc{font-size:24px}.iconbtn{width:40px;height:40px}
+#mid{top:80px;height:558px;gap:10px}#leftcol{width:330px;gap:10px}#logcol{width:248px}#centre{gap:10px}
+#scene{height:292px;background:radial-gradient(340px 210px at 70% 28%,rgba(255,190,90,.42),transparent 65%),repeating-linear-gradient(90deg,#46301a 0 42px,#382512 42px 84px),linear-gradient(180deg,#51371d,#2b1c0e)}
+#conductorFig{width:122px;left:0;bottom:24px}#train{left:104px;right:8px;bottom:38px}.win{height:44px}.face{bottom:0}.face svg{width:38px;height:44px;display:block}.car .cname{font-size:9.5px;letter-spacing:.08em;white-space:nowrap}
+#conductorTag{left:10px;top:10px;font-size:13px;padding:5px 10px}#phpOrb{left:auto;right:12px;bottom:12px;width:78px;height:78px}#phpOrb .hn{font-size:32px}
+#status{padding:10px 14px;gap:7px;background:linear-gradient(180deg,rgba(62,42,22,.97),rgba(38,26,14,.98));border-color:#8a6d3b}
+.statrow{gap:9px}.statrow .ic{flex-basis:48px}.statrow .ic svg{width:44px;height:44px}.statrow .lab{font-size:11.5px}.statrow .val{font-size:40px}.statrow .sub{font-size:14px}.bar{height:12px}
+#stamps{gap:7px}.stampdot{width:31px;height:31px;font-size:15px}#keeps{min-height:26px}.keep{font-size:12.5px;padding:3px 9px}.keep svg{width:17px;height:13px;vertical-align:-2px}
+#enemy{height:302px;padding:12px 16px;gap:14px;background:radial-gradient(380px 300px at 22% 42%,rgba(127,216,232,.30),transparent 66%),radial-gradient(480px 240px at 90% 0%,rgba(228,87,61,.22),transparent 60%),linear-gradient(115deg,#0d2742,#132f55 45%,#1a2450 80%,#211a42)}
+#efig{width:252px}#efig .halo{width:252px;height:252px}#efig .etag{bottom:0;font-size:12.5px;padding:3px 11px}
+#ehpOrb{left:204px;bottom:10px;width:88px;height:88px}#ehpOrb .hn{font-size:36px}
+#ename{font-size:27px;padding:6px 16px 7px}#ehpnum{font-size:24px}.badge{font-size:13.5px;padding:3px 10px}
+#delayboard{padding:7px 12px}.dbrow{font-size:15px;padding:2px 0}.dbrow.now{font-size:17.5px}.dbicon svg{width:27px;height:20px;display:block}
+#lethal{left:270px;right:14px;bottom:10px;font-size:18px;padding:7px 10px}
+#ehandwrap{height:246px;padding:0 12px 10px}#ehand{gap:9px;padding-top:6px;align-items:flex-start}
+#logcol h3{font-size:13px}#log{display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:12px 14px;background:linear-gradient(180deg,transparent,rgba(242,176,78,.05))}
+.logline{display:none;font-size:15px;line-height:1.42;padding:7px 0;border-top:1px dashed rgba(167,176,212,.22)}
+.logline:nth-last-child(-n+3){display:block}.logline:nth-last-child(3){opacity:.42}.logline:nth-last-child(2){opacity:.74}.logline .lt{display:block;font-size:12px;margin:0 0 2px}
+#bottom{height:340px;bottom:8px;gap:10px}
+#gaugebox{width:154px;padding:10px 10px;gap:2px;background:linear-gradient(180deg,rgba(62,42,22,.97),rgba(38,26,14,.98));border-color:#8a6d3b}
+#gauge{width:126px;height:82px;transform:scale(.82);transform-origin:top center;margin-bottom:-12px}#steamnum{font-size:31px}#steampips .pip{width:16px;height:16px}.pile .pc{width:44px;height:54px;font-size:20px}.pile{font-size:12px}
+#turnbox{width:214px;padding:12px;gap:8px;background:linear-gradient(180deg,rgba(62,42,22,.97),rgba(38,26,14,.98));border-color:#8a6d3b}
+#turnlab b{font-size:24px}#lever{width:188px;height:158px;border:3px solid #ffe2a8;background:linear-gradient(180deg,#ffd98a,#e9a83e 55%,#b96a1e);color:#3a2205;box-shadow:0 8px 0 #6e3d08,0 18px 34px rgba(0,0,0,.5)}
+#lever .slot{background:rgba(74,44,8,.72)}#lever .ltxt{bottom:12px;font-size:20px;letter-spacing:.12em}#hintline{font-size:12px;line-height:1.4}
+#handwrap{padding-bottom:8px;align-items:flex-end}#turnstrip{top:1px;font-size:16px;padding:5px 18px;white-space:nowrap}
+#hand{gap:8px;transform:none;align-items:flex-end}
+.card{width:186px;height:302px;padding:10px 11px 9px 39px;border-color:#7a5a28;background:linear-gradient(165deg,#fff8e2,#f4e6c3 68%,#e8d29e)}
+.card::before{left:29px}.card .stub{width:29px;padding-top:9px}.card .cost{width:31px;height:31px;font-size:19px;border:2.5px solid #7a4a12;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.card .cname{font-size:19px;min-height:43px;padding-right:8px}.card .ctype{font-size:10.5px;margin:0 0 5px}
+.card .cart{height:122px;margin-bottom:7px;background:radial-gradient(circle at 72% 18%,rgba(255,233,184,.5),transparent 34%),linear-gradient(160deg,#1d3268,#101c46 68%,#0a1232)!important;border:2.5px solid #7a5a28;box-shadow:inset 0 0 0 3px rgba(255,217,138,.24),inset 0 -22px 30px rgba(0,0,0,.35)}
+.card .cart::before{background:radial-gradient(circle at 50% 42%,rgba(255,217,138,.28),transparent 48%)}
+.card .cart::after{height:24%;background:linear-gradient(180deg,transparent,rgba(238,245,252,.34))}
+.card .cart svg{position:relative;z-index:2;width:100%;height:100%;display:block}
+.card .ctext{font-size:14.5px;line-height:1.28;min-height:37px;padding-bottom:0}
+.kwrow{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;min-height:21px}.kw{font-size:10.5px;font-weight:bold;letter-spacing:.1em;padding:2px 7px;border-radius:999px;border:1.5px solid #a52a1c;color:#a52a1c;background:rgba(255,248,230,.75)}.kw.alt{border-color:#2f6f68;color:#205a54}
+.card .orb{bottom:9px;width:54px;height:54px;font-size:24px;border:3px solid #fff3d6;box-shadow:0 6px 14px rgba(0,0,0,.42),inset 0 0 0 2px rgba(90,40,0,.35)}
+.card .orb.atk{left:42px}.card .orb.def{right:9px}
+.card .stampmark{right:8px;top:151px;bottom:auto;width:39px;height:39px;font-size:18px;border-width:3px;background:rgba(255,248,230,.88);z-index:5;box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.card .cserial{display:none}.card .keyhint{top:-10px;left:-8px}
+#hand .card{margin:0;transform:none;cursor:pointer}
+#hand .card:hover,#hand .card.sel{transform:translateY(-22px) scale(1.045);z-index:30!important}
+#hand .card.cant:hover{transform:translateY(-8px)}
+.ecard{width:168px;height:198px;padding:8px 9px 8px 35px;transform:none}.ecard::before{left:26px}.ecard .stub{width:26px}.ecard .cost{width:27px;height:27px;font-size:16px}
+.ecard .cname{font-size:16.5px;min-height:38px}.ecard .ctype{font-size:9.5px}.ecard .cart{height:80px;margin-bottom:5px}.ecard .ctext{font-size:12.8px;min-height:33px}.ecard .kwrow{display:none}
+.ecard.next{transform:translateY(-4px);box-shadow:0 0 0 3px var(--verm2),0 0 28px rgba(228,87,61,.72)}
+.ecard .nexttag{top:auto;bottom:-13px;font-size:12px;padding:3px 11px;z-index:6}
+.eslot{width:168px;height:198px}
+#slam{border-width:7px;background:radial-gradient(circle,rgba(255,248,230,.92),rgba(255,248,230,.72) 72%);box-shadow:0 12px 34px rgba(0,0,0,.5)}
+#slam .se{font-size:15px}
+#titleScr .tinner{padding-top:24px}#titleScr h1{font-size:92px}#titleScr .tag{font-size:20px;margin-top:10px}
+#titleScr .menu{margin-top:118px;padding:13px 22px}.bigbtn{background:linear-gradient(180deg,#ffd98a,#e9a83e 58%,#b96a1e);color:#3a2205;border-color:#fff3d6;box-shadow:0 6px 0 #6e3d08,0 14px 28px rgba(0,0,0,.45)}
+#titleCards{margin-top:8px;gap:34px;transform:none;align-items:flex-start}#titleCards>div{zoom:.62!important;transform:none!important}
+#titleCards .cap{font-size:17px;margin-top:10px;padding:5px 14px;white-space:nowrap}
+#titleScr .foot{margin-top:10px;font-size:13.5px;padding:7px 22px}
+.sheet{width:1280px;max-height:968px;padding:20px 40px 22px}.sheet h2{font-size:46px}.sheet .sub{font-size:17.5px}.deskprops svg{height:62px}
+.choices{gap:30px;margin:16px 0 6px}.choices .card{transform:none;width:202px;height:322px}.choices .card:hover{transform:translateY(-12px) scale(1.035)}
+.keepchoice{width:220px;min-height:322px;display:flex;flex-direction:column;justify-content:center}.keepchoice .ki svg{width:150px;height:104px}.keepchoice .kn{font-size:23px}
+.endscene{margin-bottom:10px}.endscene svg{height:104px}.featrow{gap:38px;margin:2px 0 8px}.featcard .card{zoom:.58}.featcard .ped{margin-top:6px}
+.ledger{width:640px;font-size:16.5px;line-height:1.48;padding:12px 26px}.medal{width:138px;height:138px}.medal .ms{font-size:34px}.medal .mk{display:none}
+#deckgrid .card{width:168px;height:272px}.helpcols{font-size:16px}
+
+/* v5.1 fit fixes */
+#mid{height:542px}#scene{height:282px}#enemy{height:292px}#ehandwrap{height:240px}
+#bottom{height:356px}#logcol{width:218px}
+#conductorFig{width:132px}#train{left:112px}.car .cname{font-size:8.5px}#phpOrb{width:72px;height:72px;right:8px;bottom:8px}
+#efig .etag{width:232px;white-space:normal;font-size:11.5px;line-height:1.25}
+.card{height:318px}.card .cname{font-size:18px;min-height:38px;padding-right:18px;line-height:1.05}
+.card .ctype{font-size:10px}.card .cart{height:124px}.card .ctext{min-height:32px}.kwrow{min-height:20px;margin-top:3px}
+.card .orb{width:52px;height:52px;bottom:8px}.card .stampmark{top:153px}
+.card .punchhole{width:10px;height:10px;right:6px}
+.ecard{height:192px}.ecard .cart{height:76px}.eslot{height:192px}
+#lever .arm{height:58px;bottom:58px}#lever .knob{width:32px;height:32px;top:-15px;margin-left:-16px}
+#lever .ltxt{bottom:18px;font-size:21px;z-index:3;text-shadow:0 1px 0 rgba(255,243,214,.65)}
+#log{background:repeating-linear-gradient(180deg,transparent 0 43px,rgba(167,176,212,.10) 43px 44px)}
+.ledger{background:rgba(251,243,221,.96)}.ledger .row{border-bottom:1px solid rgba(138,109,59,.35);padding:2px 0}
+.medal{width:150px;height:150px}.medal .ml{font-size:12px;letter-spacing:.12em}
+.choices .card{height:330px}
+
+/* v5.2 final fit */
+#lever .slot,#lever .arm{left:34%}
+#efig .etag{left:56%;width:208px;bottom:4px}
+.sheet{padding-top:16px;padding-bottom:18px}.sheet h2{font-size:42px}.endscene svg{height:88px}
+.featcard .card{zoom:.52}.ledger{font-size:15.5px;line-height:1.38;padding:10px 24px}
+
+/* v5.3 */
+#mid{height:536px}#scene{height:278px}#enemy{height:288px}#ehandwrap{height:238px}#bottom{height:362px}
+.card{height:324px}.choices .card{height:336px}.card .stampmark{top:142px}
+#lever .slot,#lever .arm{left:27%}#lever .ltxt{padding-left:42px}
+#efig .etag{left:59%;width:190px;font-size:10.5px}
+#hand .card{width:186px;height:324px}.card .stampmark{top:132px}
 </style>
 </head>
 <body>
@@ -592,7 +687,7 @@ button{font-family:inherit;cursor:pointer}
     <div id="track"></div>
     <div id="scorebox"><div class="sc" id="scoreNum">0</div><div class="lb">PASSENGERS SERVED<br><span id="bestNum"></span></div></div>
     <div id="topbtns">
-      <button class="iconbtn" id="deckBtn" title="View deck (D)">🂡</button>
+      <button class="iconbtn" id="deckBtn" title="View deck (D)">▦</button>
       <button class="iconbtn" id="helpBtn" title="How to play (?)">?</button>
       <button class="iconbtn" id="muteBtn" title="Sound (M)">♪</button>
     </div>
@@ -603,7 +698,7 @@ button{font-family:inherit;cursor:pointer}
       <div id="scene" class="panel">
         <div class="moon"></div><div class="hills"></div>
         <div class="hporb" id="phpOrb"><div class="hn" id="phpOrbN">32</div><div class="hl">♥ TIME</div></div>
-        <div id="conductorTag">🧑‍✈️ <b>You</b> — Conductor, Car 2</div>
+        <div id="conductorTag"><b>You</b> — Conductor, Car 2</div>
         <div id="conductorFig"><svg viewBox="0 0 200 310" aria-label="The conductor">
 <defs><linearGradient id="uni" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e4a7a"/><stop offset="1" stop-color="#16264a"/></linearGradient>
 <radialGradient id="lampg"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient></defs>
@@ -641,7 +736,7 @@ button{font-family:inherit;cursor:pointer}
           <div class="val"><span id="hpNum">32</span><span style="font-size:18px;color:var(--mut)"> / 32</span>
           <span class="sub" id="hpWord">ON TIME</span></div></div>
           <div class="bar" id="hpbar"><i style="width:100%"></i></div></div>
-        <div class="statrow"><div class="ic facemeter" id="satFace">😊</div>
+        <div class="statrow"><div class="ic facemeter" id="satFace"></div>
           <div><div class="lab">Satisfaction (block)</div>
           <div class="val" id="satNum">0</div></div>
           <div class="bar" id="satbar"><i style="width:0%"></i></div>
@@ -654,13 +749,13 @@ button{font-family:inherit;cursor:pointer}
 
     <div id="centre">
       <div id="enemy" class="panel">
-        <div id="efig"><div class="halo" id="eEmoji">🌨️</div><div class="etag" id="eTag">THE DISRUPTION</div></div>
+        <div id="efig"><div class="halo" id="eEmoji"></div><div class="etag" id="eTag">THE DISRUPTION</div></div>
         <div class="hporb" id="ehpOrb"><div class="hn" id="ehpOrbN">–</div><div class="hl">♥ HP</div></div>
         <div id="einfo">
           <div id="ename">—</div>
           <div id="ehpwrap"><div class="bar" id="ehpbar"><i style="width:100%"></i></div><div id="ehpnum">–</div></div>
           <div id="ebadges"></div>
-          <div id="delayboard"><div class="dh">⚠ DELAY BOARD — PLAN AHEAD</div>
+          <div id="delayboard"><div class="dh">DELAY BOARD — PLAN AHEAD</div>
             <div class="db" id="intentTxt">—</div></div>
           <div id="lethal">★ LETHAL — finish it this turn! ★</div>
         </div>
@@ -690,7 +785,7 @@ button{font-family:inherit;cursor:pointer}
     <div id="turnbox" class="panel">
       <div id="turnlab">Turn<b id="turnNum">1</b></div>
       <button id="lever" title="End turn (Space)"><span class="slot"></span>
-        <span class="arm"><span class="knob"></span></span><span class="ltxt">END TURN ▶ 出発</span></button>
+        <span class="arm"><span class="knob"></span></span><span class="ltxt">END TURN ▶</span></button>
       <div id="hintline">Click a ticket or press <b>1–9</b> to punch it.<br><b>Space</b> end turn · <b>D</b> deck · <b>?</b> help · <b>M</b> mute</div>
     </div>
   </div>
@@ -749,7 +844,7 @@ button{font-family:inherit;cursor:pointer}
     the Disruption plays its trouble cards face-up — keep the timetable, conductor.</div>
   <div id="titleTrain"><div class="trainrow" id="titleCars"></div></div>
   <div class="menu">
-    <button class="bigbtn" id="startBtn">🚂 DEPART — 出発 (Enter)</button>
+    <button class="bigbtn" id="startBtn">DEPART — 出発 (Enter)</button>
     <button class="ghostbtn" id="titleHelpBtn">How to play</button>
     <button class="ghostbtn" id="titleDeckBtn">Starter deck</button>
   </div>
@@ -872,7 +967,7 @@ const CARDS={
    x:'Deal <b>{dmg}</b> three times. <b>検札 Stamp.</b>'},
  curtain:  {n:'Velvet Curtain',jp:'幕',c:2,t:'Service',r:'uncommon',i:'🎭',a:'svc',block:14,
    x:'Gain <b>{block}</b> Satisfaction.'},
- feast:    {n:'Dining Car Feast',jp:'食堂車',c:2,t:'Service',r:'uncommon',i:'🍱',a:'svc',heal:6,block:6,exhaust:1,
+ feast:    {n:'Dining Car Feast',jp:'食堂車',c:2,t:'Service',r:'uncommon',i:'',a:'svc',heal:6,block:6,exhaust:1,
    x:'Restore <b>{heal}</b> Punctuality. Gain <b>{block}</b> Satisfaction. Exhaust.'},
  boiler:   {n:'Stoked Boiler',jp:'ボイラー',c:1,t:'Power',r:'power',i:'🔥',a:'power',power:'boiler',
    x:'<b>Power:</b> +1 Steam at the start of every turn.'},
@@ -955,14 +1050,14 @@ const STATIONS=[
           ['Rime Armour','🛡️','shield',10],['Cracking Ice','💠','atk',10]]}},
  {name:'Hoshizora Buffet',jp:'星空食堂',time:'00:52',kind:'rest'},
  {name:'Blizzard Pass',jp:'吹雪峠',time:'01:30',kind:'battle',
-  foe:{n:'The Blizzard Herald',jp:'吹雪の使者',i:'🌨️',hp:58,tag:'IT KNOCKS ON EVERY WINDOW',
+  foe:{n:'The Blizzard Herald',jp:'吹雪の使者',i:'',hp:58,tag:'IT KNOCKS ON EVERY WINDOW',
    moves:[['White Gust','💨','atk',11],['Snow in the Vents','🌬️','summon',0],
           ['Drift Against Doors','⛄','shield',12],['Howling Crosswind','🌀','atkweak',8],
           ['Gathering Storm','🌩️','buff',2],['Avalanche Whisper','🏔️','atk',12]]}},
  {name:'Broken Axle Yard',jp:'車軸工場',time:'02:08',kind:'elite',
-  foe:{n:'The Broken Axle',jp:'折れた車軸',i:'⚙️',hp:64,tag:'ELITE — IT SCREAMS ON CURVES',
+  foe:{n:'The Broken Axle',jp:'折れた車軸',i:'',hp:64,tag:'ELITE — IT SCREAMS ON CURVES',
    moves:[['Screeching Curve','🔩','atk',11],['Sparks on the Ballast','✨','atk',10],
-          ['Seized Bearing','⚙️','shield',14],['Shuddering Frame','📳','atkweak',9],
+          ['Seized Bearing','','shield',14],['Shuddering Frame','📳','atkweak',9],
           ['Scrap in the Works','🔧','summon',0],['Full-Weight Lurch','🚃','atk',13]]}},
  {name:'Signal Phantom',jp:'信号の亡霊',time:'02:47',kind:'battle',
   foe:{n:'The Signal Phantom',jp:'信号の亡霊',i:'🚦',hp:66,tag:'EVERY LIGHT BURNS RED',
@@ -970,17 +1065,17 @@ const STATIONS=[
           ['Dead Signal','📴','summon',0],['Crossing Bells','🔔','atk',12],
           ['Veil of Fog','🌁','shield',12],['Last Train Nowhere','🚉','buff',2]]}},
  {name:'Terminus — Dawn',jp:'終着・夜明け',time:'03:33',kind:'boss',
-  foe:{n:'THE WHITEOUT',jp:'ホワイトアウト',i:'🌪️',hp:102,tag:'FINAL — THE STORM ITSELF',
-   moves:[['Wall of Snow','🌨️','atk',13],['Buried Signals','🚦','summon',0],
+  foe:{n:'THE WHITEOUT',jp:'ホワイトアウト',i:'',hp:102,tag:'FINAL — THE STORM ITSELF',
+   moves:[['Wall of Snow','','atk',13],['Buried Signals','🚦','summon',0],
           ['White Silence','🤍','shield',14],['Frozen Breath','🥶','atkweak',10],
-          ['Storm Surge','🌪️','atk',14],['The Long Night','🌑','buff',2]]}},
+          ['Storm Surge','','atk',14],['The Long Night','🌑','buff',2]]}},
 ];
-const MOVE_TXT={atk:a=>`Attack <b>${a}</b> — the train loses ${a} minutes.`,
- atkweak:a=>`Attack <b>${a}</b> and chill your hands (<b>Weak</b>).`,
- buff:a=>`Grows stronger: <b>+${a} Strength</b>.`,
- shield:a=>`Raises a <b>${a}</b> Delay Shield.`,
- summon:()=>`Slips a <b>Trouble card</b> into your discard pile.`,
- drain:a=>`Attack <b>${a}</b> and steals your warmth.`};
+const MOVE_TXT={atk:a=>`Attack <b>${a}</b>.`,
+ atkweak:a=>`Attack <b>${a}</b> + <b>Weak</b>.`,
+ buff:a=>`<b>+${a} Strength</b>.`,
+ shield:a=>`<b>${a} Delay Shield</b>.`,
+ summon:()=>`Add <b>Trouble</b> to discard.`,
+ drain:a=>`Attack <b>${a}</b> + drain.`};
 
 /* ---------- game state ---------- */
 let uid=1;
@@ -1026,20 +1121,20 @@ const AU={ctx:null,muted:false,padOn:false,
    $('muteBtn').textContent=this.muted?'✕':'♪';return this.muted}};
 
 /* ---------- train scene: 3 carriages, passenger moods ---------- */
-const FACES_GOOD=['😊','😌','🥰','😴','🤗','🙂'],FACES_MID=['😐','🥱','😕','🙄','😶','🥴'],
+const FACES_GOOD=['','😌','🥰','😴','🤗','🙂'],FACES_MID=['','🥱','😕','🙄','😶','🥴'],
       FACES_BAD=['😖','😱','🥶','😰','😵','🤢'];
 function carHTML(label,faces){return `<div class="car"><div class="roof"></div><div class="wins">${
-  faces.map(f=>`<div class="win"><span class="face">${f}</span></div>`).join('')}</div>
+  faces.map((f,i)=>`<div class="win"><span class="face"><svg viewBox="0 0 60 70"><circle cx="30" cy="25" r="14" fill="#3a2612"/><path d="M8 70q4-28 22-28t22 28Z" fill="#3a2612"/>${i===1?'<path d="M14 18q16-14 32 0l-4 8H18Z" fill="#172248"/>':''}</svg></span></div>`).join('')}</div>
   <div class="stripe"></div><div class="cname">${label}</div></div>`}
 function renderTrain(){
   const mood=G.hp>20?FACES_GOOD:G.hp>10?FACES_MID:FACES_BAD;
   const f=i=>mood[(i*2+G.station)%mood.length];
-  $('train').innerHTML=carHTML('CAR 1 · 寝台',[f(0),f(1),'🧑‍✈️'])+
-    carHTML('CAR 2 · 食堂',[f(2),'👩‍🍳',f(3)])+carHTML('CAR 3 · 普通',[f(4),f(5),f(0)]);
+  $('train').innerHTML=carHTML('CAR 1 · SLEEPER',[f(0),f(1),f(2)])+
+    carHTML('CAR 2 · DINING',[f(2),f(3),f(0)])+carHTML('CAR 3 · COACH',[f(4),f(5),f(0)]);
   $('wheels').innerHTML='<div class="wheel"></div>'.repeat(6);
-  $('titleCars').innerHTML=carHTML('SLEEPER 寝台',['😴','🥰','😌'])+
-    carHTML('DINING 食堂',['👩‍🍳','😊','🍵'])+carHTML('COACH 普通',['🧑‍✈️','🙂','🤗'])+
-    carHTML('LUGGAGE 荷物',['🧳','📦','🎁']);
+  $('titleCars').innerHTML=carHTML('SLEEPER',[0,1,2])+
+    carHTML('DINING',[0,1,2])+carHTML('COACH',[0,1,2])+
+    carHTML('LUGGAGE',[0,1,2]);
 }
 
 /* ---------- route strip ---------- */
@@ -1050,11 +1145,92 @@ function renderRoute(){
   STATIONS.forEach((s,i)=>{
     const left=`calc(62px + (100% - 124px) * ${i/(n-1)})`;
     const cls=i<G.station?'done':i===G.station?'now':'';
-    const dot=i<G.station?'✓':s.kind==='rest'?'🍱':s.kind==='elite'?'⚙':s.kind==='boss'?'★':i+1;
+    const dot=i<G.station?'✓':s.kind==='rest'?'':s.kind==='elite'?'⚙':s.kind==='boss'?'★':i+1;
     h+=`<div class="stn ${cls}" style="left:${left}"><div class="dot">${dot}</div>
       <div class="nm">${s.name}</div><div class="tm">${s.time} ${s.jp}</div></div>`});
   $('track').innerHTML=h;
 }
+
+
+/* ---------- v5 gold-line SVG motif set (no emoji art) ---------- */
+const MOTIF={
+ticket:'<path d="M22 34h116v18c-10 2-10 18 0 20v18H22V72c10-2 10-18 0-20Z"/><path d="M52 34v56M66 50h52M66 66h38"/><circle cx="37" cy="62" r="8"/>',
+tea:'<path d="M34 48h76l-9 42H46Z"/><path d="M110 56q28 2 20 22-6 16-27 10M30 98h88"/><path d="M56 34q-8-12 0-24M80 34q-8-12 0-24M104 34q-8-12 0-24"/>',
+lantern:'<path d="M80 8v16M48 38q32-18 64 0l8 42q-40 18-80 0Z"/><path d="M52 42q28 14 56 0M48 66q32 16 64 0M80 28v58M58 96h44M80 86v14"/><circle cx="80" cy="58" r="13"/>',
+whistle:'<path d="M28 66h70l34-24v34l-34-8H58l-8 20H30Z"/><circle cx="62" cy="62" r="13"/><path d="M42 38q-8-14 4-24M66 34q-6-16 8-24"/>',
+punch:'<path d="M34 88L96 24l24 22-62 64Z"/><path d="M96 24l18-14 22 22-16 14M34 88l-12 16 22-8"/><path d="M58 58l28 28M118 18l8-10M132 34l14-6"/>',
+stamp:'<path d="M62 14h36v30H62Z"/><path d="M52 44h56l10 28H42Z"/><path d="M28 84h104v14H28Z"/><circle cx="80" cy="29" r="7"/>',
+blanket:'<path d="M28 34q26-16 52 0t52 0v52q-26 16-52 0t-52 0Z"/><path d="M28 52q26-16 52 0t52 0M28 70q26-16 52 0t52 0"/><path d="M42 92v12M66 94v12M94 94v12M118 92v12"/>',
+towel:'<path d="M34 30h92v54H34Z"/><path d="M34 48h92M34 66h92"/><path d="M56 20q-8-10 0-18M82 20q-8-10 0-18M108 20q-8-10 0-18"/>',
+coal:'<path d="M34 52h92l-12 48H48Z"/><path d="M46 52l18-24 22 12 18-18 18 30"/><circle cx="64" cy="72" r="7"/><circle cx="94" cy="78" r="7"/>',
+timetable:'<rect x="34" y="22" width="92" height="78" rx="8"/><path d="M34 46h92M58 14v18M102 14v18M52 62h18M82 62h26M52 80h26M90 80h18"/>',
+seat:'<path d="M48 16v58M48 74h64M112 74v26M56 100v-26M48 42q34-14 56 8v24"/><path d="M48 58h52"/>',
+umbrella:'<path d="M18 58Q80-8 142 58q-16-12-31 0-15-13-31 0-16-13-31 0-15-12-31 0Z"/><path d="M80 28v58q0 18 20 12"/>',
+flare:'<path d="M62 96l28-58 18 10-28 58Z"/><path d="M92 38q-20-24 4-34 2 18 18 22-18 8-22 12Z"/><path d="M44 28l-16-12M58 18L50 2M122 22l16-12"/>',
+suitcase:'<rect x="28" y="38" width="104" height="62" rx="10"/><path d="M58 38V24h44v14M28 64h104M58 38v62M102 38v62"/><circle cx="80" cy="64" r="8"/>',
+cocoa:'<path d="M38 42h78l-8 52H48Z"/><path d="M116 52q28 4 18 24-8 14-26 8"/><path d="M58 30q-8-12 0-22M84 30q-8-12 0-22"/>',
+boot:'<path d="M44 12v58l58 18q24 8 18 24H44Z"/><path d="M44 88h78M62 34h28M62 52h28"/>',
+crown:'<path d="M24 82l-8-48 36 24 28-42 28 42 36-24-8 48Z"/><path d="M28 96h104"/><circle cx="80" cy="68" r="8"/>',
+burst:'<path d="M80 6l12 34 34-20-18 34 38 4-34 18 28 26-38-8 8 16-30-24-30 24 8-16-38 8 28-26-34-18 38-4-18-34 34 20Z"/><circle cx="80" cy="58" r="15"/>',
+curtain:'<path d="M24 12h112M30 12q14 48 0 88M130 12q-14 48 0 88M30 12q50 26 50 88M130 12q-50 26-50 88"/><path d="M58 48q22 14 44 0M66 68q14 10 28 0"/>',
+feast:'<path d="M24 78h112M34 78a46 34 0 0 1 92 0"/><path d="M80 42v-10M62 32h36M30 94h100"/><path d="M52 24q-6-10 2-18M108 24q6-10-2-18"/>',
+boiler:'<rect x="34" y="34" width="92" height="66" rx="18"/><circle cx="80" cy="68" r="24"/><path d="M80 54q14 16 0 30-16-14 0-30M58 34V16h44v18"/>',
+moon:'<path d="M104 14a44 44 0 1 0 34 62A52 52 0 0 1 104 14Z"/><path d="M118 24l4 12 12 4-12 4-4 12-4-12-12-4 12-4Z"/>',
+wrench:'<path d="M102 14a28 28 0 0 0-24 40L28 104l18 14 48-52a28 28 0 0 0 34-30l-24 20-18-8 8-20Z"/>',
+teapot:'<path d="M42 58q4-30 40-30t38 30q0 34-38 34T42 58Z"/><path d="M44 54L16 38q-6 24 24 30M120 52q30-4 24 18-4 18-28 12M62 28q20-16 40 0M80 14v14"/>',
+train:'<path d="M28 88V34q0-16 18-16h68q18 0 18 16v54Z"/><rect x="44" y="34" width="28" height="28" rx="5"/><rect x="88" y="34" width="28" height="28" rx="5"/><circle cx="80" cy="78" r="9"/><path d="M20 104l34-16M140 104l-34-16"/>',
+shovel:'<path d="M96 10l18 18-54 54-18-18Z"/><path d="M50 72L24 98q22 10 34-8l12-18Z"/><path d="M104 18l14-8 16 16-10 12"/>',
+choir:'<path d="M58 84V30l54-12v54"/><circle cx="44" cy="88" r="14"/><circle cx="98" cy="76" r="14"/><path d="M58 30l54-12M58 48l54-12"/>',
+brake:'<circle cx="80" cy="58" r="42"/><path d="M80 16v84M38 58h84M50 28l60 60M110 28L50 88"/><circle cx="80" cy="58" r="12"/>',
+plough:'<path d="M22 88l58-58 42 42-34 16Z"/><path d="M80 30l18-18h34v34M54 88h72M38 102h96"/>',
+map:'<path d="M24 28l36-14 40 14 36-14v72l-36 14-40-14-36 14Z"/><path d="M60 14v72M100 28v72"/><path d="M42 58q22-22 38-4t34-16" stroke-dasharray="7 7"/>',
+oath:'<path d="M28 34h58v44H28Z"/><path d="M74 42h58v44H74Z"/><path d="M42 52h30M88 60h30"/><circle cx="80" cy="62" r="17"/>',
+clock:'<circle cx="80" cy="58" r="44"/><path d="M80 58V30M80 58l24 14M80 14v10M80 92v10M36 58h10M114 58h10"/>',
+megaphone:'<path d="M24 52h28l70-34v80L52 66H24Z"/><path d="M48 66l10 34h24L70 68M132 42q16 16 0 34"/>',
+bed:'<path d="M18 82V34M18 66h124v16M18 82h124"/><path d="M30 54h42v12H30Z"/><path d="M84 42a10 10 0 1 1 10 10M116 34l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z"/>',
+album:'<rect x="36" y="16" width="88" height="84" rx="8"/><path d="M54 16v84M70 38h36M70 58h36M70 78h24"/>',
+candle:'<path d="M62 52h36v48H62Z"/><path d="M80 52V38"/><path d="M80 8q18 18 0 30-18-12 0-30Z"/><path d="M42 100h76"/>',
+soggy:'<path d="M22 34h116v54H22Z"/><path d="M38 52q14 12 28 0t28 0 28 0"/><path d="M80 8q18 24 0 34-18-10 0-34Z"/>',
+frozen:'<path d="M80 8v96M38 30l84 60M122 30L38 90M80 8l-14 16M80 8l14 16M80 104l-14-16M80 104l14-16"/>',
+fox:'<path d="M34 18l34 24h24l34-24-8 54q-12 34-38 34T42 72Z"/><path d="M52 58q10 8 20 0M88 58q10 8 20 0M80 76l-8 12h16Z"/>',
+gust:'<path d="M14 34h76q22 0 16-18-5-14-22-8M8 58h96q24 0 18 18-5 15-24 9M20 84h62q18 0 12-14"/><path d="M122 22l8 10M138 42l10 4M128 84l9 9"/>',
+storm:'<path d="M42 76a28 24 0 1 1 10-46 36 30 0 0 1 66 8 24 22 0 0 1-6 38Z"/><path d="M82 66L62 98h20l-12 16 34-38H84Z"/>',
+door:'<rect x="46" y="12" width="68" height="92" rx="8"/><rect x="60" y="28" width="40" height="34" rx="5"/><circle cx="102" cy="72" r="6"/>',
+shield:'<path d="M80 10l48 16v34q0 36-48 52Q32 96 32 60V26Z"/><path d="M80 26v66M50 42q30 12 60 0"/>',
+trouble:'<path d="M34 24h92v68H34Z"/><path d="M52 44l56 32M108 44L52 76"/><circle cx="80" cy="58" r="34"/>',
+gear:'<circle cx="80" cy="58" r="26"/><path d="M80 8v20M80 88v20M30 58h20M110 58h20M44 22l14 14M102 80l14 14M116 22l-14 14M58 80l-14 14"/>',
+signal:'<rect x="58" y="10" width="44" height="78" rx="14"/><circle cx="80" cy="32" r="11"/><circle cx="80" cy="58" r="11"/><path d="M80 88v18M54 106h52"/>',
+thermos:'<path d="M60 30h40v70H60Z"/><path d="M67 30V14h26v16M60 52h40M60 84h40"/><path d="M72 68q8-12 16 0M52 100h56"/>',
+clover:'<circle cx="62" cy="42" r="20"/><circle cx="98" cy="42" r="20"/><circle cx="62" cy="74" r="20"/><circle cx="98" cy="74" r="20"/><path d="M80 78q4 18-12 28"/>',
+case:'<rect x="26" y="38" width="108" height="62" rx="10"/><path d="M58 38V24h44v14M26 64h108"/><circle cx="80" cy="64" r="10"/>',
+face:'<circle cx="80" cy="56" r="42"/><circle cx="64" cy="50" r="5"/><circle cx="96" cy="50" r="5"/><path d="M62 72q18 14 36 0"/>'
+};
+const CARD_MOTIF={punch:'ticket',tea:'tea',lantern:'lantern',whistle:'whistle',doublepunch:'punch',heavystamp:'stamp',blanket:'blanket',towel:'towel',coal:'coal',timetable:'timetable',upgrade_seat:'seat',umbrella:'umbrella',flare:'flare',lostfound:'suitcase',cocoa:'cocoa',sprint:'boot',firstclass:'crown',rapidpunch:'burst',curtain:'curtain',feast:'feast',boiler:'boiler',lanterns:'lantern',draught:'moon',fault:'wrench',punchpour:'teapot',express:'train',ironshovel:'shovel',choir:'choir',brake:'brake',snowplough:'plough',goldenpunch:'burst',midnight:'train',grandtour:'map',blizzardlantern:'lantern',oath:'oath',clockback:'clock',allaboard:'megaphone',royalsleeper:'bed',whistlesolo:'choir',stampalbum:'album',lastlantern:'candle',soggy:'soggy',frozen:'frozen'};
+const KEEP_MOTIF={brasswhistle:'whistle',woolblanket:'blanket',thermos:'thermos',signallamp:'signal',punchcase:'case',luckyticket:'clover'};
+function motifSVG(kind,cls){return `<svg class="${cls||''}" viewBox="0 0 160 112" aria-hidden="true"><g fill="rgba(255,217,138,.13)" stroke="#ffd98a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${MOTIF[kind]||MOTIF.ticket}</g><g fill="#fff3d6" opacity=".85"><circle cx="24" cy="18" r="2.4"/><circle cx="136" cy="24" r="2.8"/><circle cx="124" cy="94" r="2.2"/><circle cx="34" cy="98" r="2"/></g></svg>`}
+function moveMotif(name,kind){const n=name.toLowerCase();
+ if(/fox|tail|bite/.test(n))return'fox';if(/gust|wind|storm|blizzard|white/.test(n))return'gust';
+ if(/snow|ice|frozen|rime|chill/.test(n))return'frozen';if(/door|platform|announcement/.test(n))return'door';
+ if(/signal|flare|phantom/.test(n))return'signal';if(/gear|axle|brake|switch|points/.test(n))return'gear';
+ if(/clock|delay|late|timetable|hour/.test(n))return'clock';if(/luggage|pass|ticket/.test(n))return'suitcase';
+ return kind==='shield'?'shield':kind==='buff'?'storm':kind==='summon'?'trouble':'gust'}
+function conciseText(d,ins){let t=cardText(d,ins);
+ t=t.replace(/\s*<b>検札 Stamp\.<\/b>/g,'').replace(/\s*Exhaust\./g,'')
+   .replace(/Gain (<b>[^<]+<\/b>) Satisfaction/g,'+$1 Satisfaction')
+   .replace(/Restore (<b>[^<]+<\/b>) Punctuality/g,'+$1 Punctuality')
+   .replace(/Deal (<b>[^<]+<\/b>) three times/g,'Deal $1 ×3')
+   .replace(/Deal (<b>[^<]+<\/b>) twice/g,'Deal $1 ×2').replace(/Satisfaction/g,'Sat.');
+ const keep=t.split('. ').filter(x=>/Deal|Gain|Draw|Restore|Apply|Power|Unplayable|^\+/.test(x));
+ t=(keep.length?keep.join('. '):t);if(!/[.!]$/.test(t))t+='.';return t}
+function keywordChips(d){const k=[];
+ if(d.stamp)k.push('<span class="kw">STAMP</span>');
+ if(d.exhaust)k.push('<span class="kw alt">EXHAUST</span>');
+ if(d.power)k.push('<span class="kw alt">POWER</span>');
+ if(d.hits)k.push(`<span class="kw alt">${d.hits} HITS</span>`);
+ if(d.weak)k.push(`<span class="kw alt">WEAK ${d.weak}</span>`);
+ if(d.vuln)k.push(`<span class="kw alt">EXPOSED ${d.vuln}</span>`);
+ return k.length?`<div class="kwrow">${k.join('')}</div>`:'<div class="kwrow"></div>'}
+function stripEmoji(x){return String(x).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu,'').replace(/\s{2,}/g,' ')}
 
 /* ---------- card rendering (punched paper tickets) ---------- */
 function effVal(d,ins,k){let v=d[k]||0;if(ins&&ins.up){if(k==='dmg')v+=3;if(k==='block')v+=3;
@@ -1073,34 +1249,32 @@ function cardHTML(ins,opts){opts=opts||{};const d=CARDS[ins.id];
       <span class="vert">${d.t.toUpperCase()}</span></div>
     <span class="punchhole" style="top:12px"></span><span class="punchhole" style="top:34px"></span>
     <div class="cname">${d.n}</div>
-    <div class="ctype">${d.r==='power'?'Power':d.r} ${d.t}${d.stamp?' · STAMP':''}${d.exhaust?' · Exhaust':''}</div>
-    <div class="cart" style="background:${ART[d.a]}"><span class="cicon">${d.i}</span></div>
-    <div class="ctext">${cardText(d,ins)}</div>
-    ${d.stamp?'<div class="stampmark jp">検</div>':''}${orbs}
-    <div class="cserial">${serial}</div></div>`}
+    <div class="ctype">${d.r==='power'?'Power':d.r} · ${d.t}</div>
+    <div class="cart">${motifSVG(CARD_MOTIF[ins.id])}</div>
+    <div class="ctext">${conciseText(d,ins)}</div>${keywordChips(d)}
+    ${d.stamp?'<div class="stampmark jp">検</div>':''}${orbs}</div>`}
 function enemyCardHTML(mv,idx){const[name,icon,kind,amt]=mv;
   const fake={id:'soggy',up:0,uid:idx+7};
-  return `<div class="card ecard r-trouble${idx===0?' next':''}" style="--rot:${(idx-1.5)*2.2}deg">
+  return `<div class="card ecard r-trouble${idx===0?' next':''}" style="">
     ${idx===0?'<span class="nexttag">▶ NEXT MOVE</span>':''}
     <div class="stub"><span class="cost">${kind==='atk'||kind==='atkweak'?amt:'!'}</span>
       <span class="vert">TROUBLE</span></div>
     <span class="punchhole" style="top:12px"></span>
     <div class="cname">${name}</div>
     <div class="ctype">Disruption · ${kind==='atk'?'Attack':kind}</div>
-    <div class="cart" style="background:${ART.trouble}"><span class="cicon">${icon}</span></div>
-    <div class="ctext">${MOVE_TXT[kind](amt)}</div>
-    <div class="cserial">DELAY No.${idx+1}</div></div>`}
+    <div class="cart">${motifSVG(moveMotif(name,kind))}</div>
+    <div class="ctext">${MOVE_TXT[kind](amt)}</div></div>`}
 
 /* ---------- train log ledger ---------- */
 function clockStr(){const m=((G.clock%1440)+1440)%1440;
   return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function log(html,cls){const el=document.createElement('div');
   el.className='logline '+(cls||'');
-  el.innerHTML=`<span class="lt">${clockStr()}</span>${html}`;
+  el.innerHTML=`<span class="lt">${clockStr()}</span>${stripEmoji(html)}`;
   const box=$('log');box.appendChild(el);
   while(box.children.length>60)box.removeChild(box.firstChild);
   box.scrollTop=box.scrollHeight}
-function banner(txt){const b=$('banner');b.textContent=txt;b.classList.remove('go');
+function banner(txt){const b=$('banner');b.textContent=stripEmoji(txt);b.classList.remove('go');
   void b.offsetWidth;b.classList.add('go')}
 function floater(txt,x,y,color,size){const el=document.createElement('div');
   el.className='floater';el.textContent=txt;
@@ -1181,18 +1355,18 @@ function render(){
   $('hpNum').textContent=Math.max(0,G.hp);$('phpOrbN').textContent=Math.max(0,G.hp);
   $('hpbar').firstElementChild.style.width=clamp(G.hp/G.maxhp*100,0,100)+'%';
   const late=G.maxhp-G.hp;
-  $('hpWord').textContent=late<=0?'· ON TIME':late<=8?`· ${late} MIN LATE`:late<=18?`· ${late} MIN LATE ⚠`:`· ${late} MIN LATE — CRITICAL`;
+  $('hpWord').textContent=late<=0?'· ON TIME':late<=8?`· ${late} MIN LATE`:late<=18?`· ${late} MIN LATE `:`· ${late} MIN LATE — CRITICAL`;
   $('hpWord').style.color=late>18?'#ff7a5c':'';
   $('satNum').textContent=G.sat;
   $('satbar').firstElementChild.style.width=clamp(G.sat/30*100,0,100)+'%';
-  $('satFace').textContent=G.sat>=12?'😄':G.sat>=5?'😊':G.sat>0?'😐':'😟';document.getElementById('clockNeedle').setAttribute('transform',`rotate(${Math.round((1-G.hp/G.maxhp)*300-150)} 32 32)`);$('satNote').textContent=G.sat>0?`halves to ${Math.floor(G.sat/2)} next turn`:'';
+  $('satFace').innerHTML=motifSVG('face');document.getElementById('clockNeedle').setAttribute('transform',`rotate(${Math.round((1-G.hp/G.maxhp)*300-150)} 32 32)`);$('satNote').textContent=G.sat>0?`halves to ${Math.floor(G.sat/2)} next turn`:'';
   let sh=`<span style="font-size:13px;letter-spacing:.2em;color:var(--mut)">STAMPS</span>`;
   for(let i=0;i<G.stampNeed;i++)sh+=`<span class="stampdot${i<G.stamps?' on':''} jp">検</span>`;
   sh+=`<span style="font-size:15px;color:var(--amber2)">${G.stamps>=G.stampNeed-1?'one more punch = COMBO!':
     'every '+G.stampNeed+'rd stamp: draw + Satisfaction'}</span>`;
   $('stamps').innerHTML=sh;
   $('keeps').innerHTML=G.keepsakes.length?G.keepsakes.map(k=>
-    `<span class="keep" title="${KEEPS[k].x}">${KEEPS[k].i} ${KEEPS[k].n}</span>`).join('')
+    `<span class="keep" title="${KEEPS[k].x}">${motifSVG(KEEP_MOTIF[k])} ${KEEPS[k].n}</span>`).join('')
     :'<span style="color:var(--mut);font-size:14px">none yet — elites guard them</span>';
   const e=G.enemy;
   if(e){if($('eEmoji').dataset.foe!==e.n){$('eEmoji').dataset.foe=e.n;$('eEmoji').innerHTML=enemySVG(G.station,e)}$('eTag').textContent=e.tag;
@@ -1200,11 +1374,11 @@ function render(){
     $('ehpbar').firstElementChild.style.width=clamp(e.hp/e.maxhp*100,0,100)+'%';
     $('ehpnum').textContent=`${Math.max(0,e.hp)} / ${e.maxhp} HP`;$('ehpOrbN').textContent=Math.max(0,e.hp);
     const bd=[];
-    if(e.block>0)bd.push(`<span class="badge" title="Absorbs your damage first">🛡️ Shield ${e.block}</span>`);
-    if(e.str>0)bd.push(`<span class="badge bad" title="Its attacks hit harder">💪 Strength +${e.str}</span>`);
-    if(e.weak>0)bd.push(`<span class="badge good" title="Its attacks hit 25% softer">💤 Weak ${e.weak}</span>`);
-    if(e.vuln>0)bd.push(`<span class="badge good" title="Takes +50% damage from your attacks">🎯 Exposed ${e.vuln}</span>`);
-    if(G.weakP>0)bd.push(`<span class="badge bad" title="Your attacks deal 25% less">🥶 You: Weak ${G.weakP}</span>`);
+    if(e.block>0)bd.push(`<span class="badge" title="Absorbs your damage first">Shield ${e.block}</span>`);
+    if(e.str>0)bd.push(`<span class="badge bad" title="Its attacks hit harder">Strength +${e.str}</span>`);
+    if(e.weak>0)bd.push(`<span class="badge good" title="Its attacks hit 25% softer">Weak ${e.weak}</span>`);
+    if(e.vuln>0)bd.push(`<span class="badge good" title="Takes +50% damage from your attacks">Exposed ${e.vuln}</span>`);
+    if(G.weakP>0)bd.push(`<span class="badge bad" title="Your attacks deal 25% less">You: Weak ${G.weakP}</span>`);
     Object.keys(G.powers).forEach(p=>bd.push(`<span class="badge good">✦ Power: ${p}</span>`));
     $('ebadges').innerHTML=bd.join('')||'<span class="badge">no status effects</span>';
     const shortOf=(kind,amt)=>({atk:`Attack ${amt}`,atkweak:`Attack ${amt} + Weak`,drain:`Attack ${amt}`,
@@ -1216,7 +1390,7 @@ function render(){
         extra=through>0?` <span class="warn">→ ${through} through!</span>`
                         :` <span style="color:#8fe3da">✓ absorbed</span>`}
       return `<div class="dbrow${i===0?' now':''}"><span class="dbwhen">${['NOW','NEXT','THEN'][i]}</span>`+
-        `<span class="dbicon">${icon}</span><span class="dbname">${name}</span>`+
+        `<span class="dbicon">${motifSVG(moveMotif(name,kind))}</span><span class="dbname">${name}</span>`+
         `<span class="dbval">${shortOf(kind,amt)}${extra}</span></div>`}).join('');
     $('intentTxt').innerHTML=rows||'—';
     $('lethal').style.display=lethalNow()?'block':'none';
@@ -1238,7 +1412,7 @@ function render(){
     const rot=(i-(n-1)/2)*3.4,lift=Math.abs(i-(n-1)/2)*7;
     const cant=d.unplayable||d.c>G.steam;
     return cardHTML(h,{key:i+1,cls:cant?' cant':'',
-      style:`--rot:${rot}deg;--lift:${lift}px;z-index:${10+i}`,
+      style:`z-index:${10+i}`,
       attrs:`data-hand="${i}" title="Press ${i+1} to play"`})}).join('');
   document.querySelectorAll('#hand .card').forEach(el=>{
     el.addEventListener('click',()=>playCard(parseInt(el.dataset.hand,10)))});
@@ -1249,7 +1423,7 @@ function showSheet(html){$('sheetBox').innerHTML=html;$('sheetScr').classList.ad
 function hideSheet(){$('sheetScr').classList.remove('on')}
 function routeLine(){return STATIONS.map((s,i)=>
   `<span style="color:${i<G.station?'var(--amber2)':i===G.station?'#ff9a7d':'var(--mut)'}">
-   ${i<G.station?'✓':i===G.station?'🚂':'·'} ${s.name}</span>`).join(' <span style="color:var(--line)">—</span> ')}
+   ${i<G.station?'✓':i===G.station?'◆':'·'} ${s.name}</span>`).join(' <span style="color:var(--line)">—</span> ')}
 
 /* ---------- run flow ---------- */
 function startRun(){
@@ -1276,7 +1450,7 @@ function startBattle(){
   log(`<b>— Station ${G.station+1}/8 · ${st.name} ${st.jp} · scheduled ${st.time} —</b>`,'head');
   log(`<span class="sys">${f.i} <b>${f.n}</b> is waiting on the platform, trouble cards face-up. `+
       `Punctuality ${G.hp}/${G.maxhp}; the delay board shows its first move.</span>`);
-  banner(`🚉 ${st.name} — ${f.n}`);
+  banner(`${st.name} — ${f.n}`);
   drawCards(5+(G.keepsakes.includes('brasswhistle')?1:0));
   AU.shuffle();render();
 }
@@ -1312,7 +1486,7 @@ function bossPhase(){const e=G.enemy,frac=e.hp/e.maxhp;
   const want=frac<=.33?2:frac<=.66?1:0;
   while(e.phase<want&&e.hp>0){e.phase++;e.str+=2;
     G.discard.push(inst(pick(['soggy','frozen'])));
-    banner('🌪️ THE WHITEOUT DEEPENS — +2 Strength!');
+    banner(' THE WHITEOUT DEEPENS — +2 Strength!');
     log(`<span class="dmg">The Whiteout deepens (phase ${e.phase+1}): +2 Strength, and a Trouble card `+
         `blows into your discard pile. The windows are white from edge to edge.</span>`);
     AU.hurt()}}
@@ -1352,9 +1526,9 @@ function playCard(i){
     for(let h=0;h<(d.hits||1);h++){dealDamage(per,d.n);x.dmg+=per;
       if(G.enemy.hp<=0)break}}
   if(x.block){G.sat+=x.block;addScore(x.block*2);
-    floater('+'+x.block+' 😊',196,470,'#8fe3da',36)}
+    floater('+'+x.block+' ',196,470,'#8fe3da',36)}
   if(x.heal){const healed=Math.min(x.heal,G.maxhp-G.hp);G.hp+=healed;addScore(healed*5);
-    if(healed)floater('+'+healed+' 🕐',196,420,'#ffd98a',36)}
+    if(healed)floater('+'+healed+' ',196,420,'#ffd98a',36)}
   if(d.weak){G.enemy.weak+=d.weak;log(`<span class="good">${G.enemy.n} is Weakened (${G.enemy.weak}).</span>`)}
   if(d.vuln){G.enemy.vuln+=d.vuln;log(`<span class="good">${G.enemy.n} is Exposed (${G.enemy.vuln}) — +50% damage taken.</span>`)}
   if(d.power){G.powers[d.power]=true;if(d.power==='album')G.stampNeed=2;
@@ -1390,7 +1564,7 @@ function enemyAct(){
   if(kind==='atk'||kind==='atkweak'||kind==='drain'){
     let raw=amt+e.str;if(e.weak>0)raw-=Math.floor(raw*.25);
     const absorbed=Math.min(G.sat,raw);G.sat-=absorbed;hurt=raw-absorbed;G.hp-=hurt;
-    floater(hurt>0?'-'+hurt+' 🕐':'ABSORBED 😊',210,400,hurt>0?'#ff7a5c':'#8fe3da',42);
+    floater(hurt>0?'-'+hurt+' ':'ABSORBED ',210,400,hurt>0?'#ff7a5c':'#8fe3da',42);
     if(kind==='atkweak')G.weakP+=1;
     log(`${icon} <b>${name}</b>: ${raw} delay crashes in — Satisfaction absorbs ${absorbed}, `+
         (hurt>0?`<span class="dmg">Punctuality -${hurt} (now ${Math.max(0,G.hp)}/${G.maxhp})</span>.`
@@ -1449,7 +1623,7 @@ function showReward(fixed){
   else if(unowned.length&&(st.kind==='elite'||rnd()<.32))keep=pick(unowned);
   const next=STATIONS[G.station+1];
   showSheet(`
-   <h2>🚉 ${st.name} — Clear!<span class="jp">到着 ・ 報酬</span></h2><div class="deskprops"><svg viewBox="0 0 160 110"><rect x="18" y="58" width="124" height="40" rx="10" fill="#c9a24e" stroke="#7a4a12" stroke-width="5"/>
+   <h2>${st.name} — Clear!<span class="jp">到着 ・ 報酬</span></h2><div class="deskprops"><svg viewBox="0 0 160 110"><rect x="18" y="58" width="124" height="40" rx="10" fill="#c9a24e" stroke="#7a4a12" stroke-width="5"/>
 <rect x="52" y="18" width="56" height="46" rx="9" fill="#8a6d3b" stroke="#5a3a08" stroke-width="5"/>
 <circle cx="80" cy="78" r="15" fill="#fff3d6" stroke="#7a4a12" stroke-width="4"/>
 <text x="80" y="86" text-anchor="middle" font-size="19" fill="#a52a1c" font-weight="bold">検</text></svg>
@@ -1463,21 +1637,21 @@ function showReward(fixed){
 <path d="M62 40 Q80 16 98 40" fill="none" stroke="#c9a24e" stroke-width="6"/></svg></div>
    <div class="sub">The platform master stamps your logbook. Take <b>one new ticket</b> for your deck
      (keys <b>1–3</b>), or skip it and serve the waiting crowd instead.
-     Next stop: <b>${next.name}</b> ${next.jp} at ${next.time}${next.kind==='rest'?' — the buffet car 🍱':
-     next.kind==='elite'?' — an <b>elite</b> breakdown ⚙️':next.kind==='boss'?' — <b>THE WHITEOUT</b> 🌪️':''}.</div>
+     Next stop: <b>${next.name}</b> ${next.jp} at ${next.time}${next.kind==='rest'?' — the buffet car ':
+     next.kind==='elite'?' — an <b>elite</b> breakdown ':next.kind==='boss'?' — <b>THE WHITEOUT</b> ':''}.</div>
    <div style="font-size:15px;margin-top:8px">${routeLine()}</div>
    <div class="choices">
      ${choices.map((id,i)=>`<div class="choicewrap">${cardHTML(inst(id),{key:i+1,attrs:`data-reward="${id}"`})}
        <div class="cap">${CARDS[id].r.toUpperCase()} · ${CARDS[id].t.toUpperCase()}</div></div>`).join('')}
      ${keep?`<div class="choicewrap"><div class="keepchoice" data-keep="${keep}">
-       <div class="ki">${KEEPS[keep].i}</div><div class="kn">${KEEPS[keep].n}</div>
+       <div class="ki">${motifSVG(KEEP_MOTIF[keep])}</div><div class="kn">${KEEPS[keep].n}</div>
        <div class="kt">${KEEPS[keep].x}</div>
        <div class="cap" style="margin-top:10px">BONUS KEEPSAKE — click to take</div></div>
        <div class="cap">KEEPSAKE 記念品</div></div>`:''}
    </div>
    <div style="display:flex;gap:14px;justify-content:center;align-items:center;margin-top:10px">
      <button class="ghostbtn" id="skipBtn">Skip ticket · serve the crowd (+80 passengers)</button>
-     <span class="chip">Punctuality ${G.hp}/${G.maxhp} 🕐</span>
+     <span class="chip">Punctuality ${G.hp}/${G.maxhp} </span>
      <span class="chip">Score ${G.score.toLocaleString()}</span>
    </div>`);
   document.querySelectorAll('[data-reward]').forEach(el=>el.addEventListener('click',()=>{
@@ -1500,19 +1674,19 @@ function showRest(){
   G.screen='rest';const st=STATIONS[G.station];renderRoute();
   log(`<b>— Station ${G.station+1}/8 · ${st.name} ${st.jp} —</b> the buffet car steams in the lamplight.`,'head');
   showSheet(`
-   <h2>🍱 ${st.name}<span class="jp">星空食堂 ・ 休憩</span></h2>
+   <h2> ${st.name}<span class="jp">星空食堂 ・ 休憩</span></h2>
    <div class="sub">Twenty quiet minutes. The chef, the ticket press, and the lost-property bin
      are all at your disposal — choose <b>one</b>. Punctuality <b>${G.hp}/${G.maxhp}</b>,
      deck <b>${G.deck.length}</b> cards, score <b>${G.score.toLocaleString()}</b>.</div>
    <div style="font-size:15px;margin-top:8px">${routeLine()}</div>
    <div class="choices">
-     <div class="restchoice" data-rest="heal"><div class="ki">🍜</div>
+     <div class="restchoice" data-rest="heal"><div class="ki">${motifSVG('feast')}</div>
        <div class="kn">Chef's Supper</div><div class="kt">Restore <b>12 Punctuality</b> over
        station noodles and pickles. (now ${G.hp} → ${Math.min(G.maxhp,G.hp+12)})</div></div>
-     <div class="restchoice" data-rest="upgrade"><div class="ki">🖨️</div>
+     <div class="restchoice" data-rest="upgrade"><div class="ki">${motifSVG('stamp')}</div>
        <div class="kn">Ticket Press</div><div class="kt"><b>Upgrade</b> one ticket forever:
        +3 damage / +3 Satisfaction / +2 healing.</div></div>
-     <div class="restchoice" data-rest="remove"><div class="ki">🗑️</div>
+     <div class="restchoice" data-rest="remove"><div class="ki">${motifSVG('suitcase')}</div>
        <div class="kn">Lost Property</div><div class="kt"><b>Remove</b> one ticket from your deck
        for good. A leaner deck draws its best cards.</div></div>
    </div>`);
@@ -1527,7 +1701,7 @@ function pickFromDeck(what){
   const seen=new Map();
   G.deck.forEach(c=>{const k=c.id+(c.up?'+':'');if(!seen.has(k))seen.set(k,c)});
   showSheet(`
-   <h2 style="font-size:42px">${what==='upgrade'?'🖨️ Choose a ticket to upgrade':'🗑️ Choose a ticket to remove'}
+   <h2 style="font-size:42px">${what==='upgrade'?'Choose a ticket to upgrade':'Choose a ticket to remove'}
    <span class="jp">${what==='upgrade'?'切符を強化':'切符を処分'}</span></h2>
    <div class="sub">${what==='upgrade'?'The press re-inks it in vermillion: stronger forever.':
      'It goes in the bin. The deck gets leaner and meaner.'}</div>
@@ -1546,7 +1720,7 @@ function pickFromDeck(what){
 }
 function ledgerHTML(){
   const rows=G.journey.map(j=>`<div class="row"><span>✓ ${j.station} — ${j.foe}</span>
-    <span>${j.turns} turns · 🕐 ${j.hp}</span></div>`).join('');
+    <span>${j.turns} turns ·  ${j.hp}</span></div>`).join('');
   return `<div class="ledger">${rows}
     <div class="row"><span>Tickets punched</span><b>${G.stats.played}</b></div>
     <div class="row"><span>Stamps 検札 / combos</span><b>${G.stats.stampsTotal} / ${G.stats.combos}</b></div>
@@ -1588,7 +1762,7 @@ function victory(){
 <g><path d="M150 70 Q620 130 1090 70" fill="none" stroke="#5a4632" stroke-width="4"/>
 <path d="M300 92 l16 30 l16-26Z" fill="#e4573d"/><path d="M470 104 l16 30 l16-26Z" fill="#3fa7a0"/>
 <path d="M640 108 l16 30 l16-26Z" fill="#f2b04e"/><path d="M810 102 l16 30 l16-26Z" fill="#7a4a8c"/>
-<path d="M960 88 l16 30 l16-26Z" fill="#e4573d"/></g></svg></div><h2>🌅 VICTORY — TERMINUS ON TIME!<span class="jp">終着駅 ・ 定時到着</span></h2>
+<path d="M960 88 l16 30 l16-26Z" fill="#e4573d"/></g></svg></div><h2>VICTORY — TERMINUS ON TIME!<span class="jp">終着駅 ・ 定時到着</span></h2>
    <div class="sub">The Whiteout breaks against the station glass. ${G.hp} minutes of slack to spare,
      a logbook full of stamps, and a carriage of sleeping passengers who never knew how close it was.
      <b>You kept the timetable, conductor.</b></div>
@@ -1597,7 +1771,7 @@ function victory(){
      <div class="ml">PASSENGERS<br>SERVED</div><div class="mk">${G.keepsakes.map(k=>KEEPS[k].i).join(' ')||'★'}</div></div>
    ${ledgerHTML()}</div>
    <div style="margin-top:20px;display:flex;gap:14px;justify-content:center">
-     <button class="bigbtn" id="againBtn" data-primary>🚂 Run it again (Enter)</button>
+     <button class="bigbtn" id="againBtn" data-primary>◆ Run it again (Enter)</button>
      <button class="ghostbtn" id="endDeckBtn">View final deck</button></div>`);
   $('againBtn').addEventListener('click',startRun);
   $('endDeckBtn').addEventListener('click',()=>toggleDeck(true));
@@ -1622,14 +1796,14 @@ function defeat(){
 <path d="M250 262 Q620 226 990 262 L990 292 L250 292Z" fill="#eef5fc"/>
 <circle cx="620" cy="120" r="66" fill="#ffe9b8" opacity=".3"/>
 <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".7">
-<path d="M160 70 l-44 18 M420 50 l-48 20 M760 66 l-44 18 M1020 120 l-48 20 M260 150 l-44 18"/></g></svg></div><h2>🌨️ THE TRAIN STOPS HERE<span class="jp">運休 ・ 雪の中</span></h2>
+<path d="M160 70 l-44 18 M420 50 l-48 20 M760 66 l-44 18 M1020 120 l-48 20 M260 150 l-44 18"/></g></svg></div><h2> THE TRAIN STOPS HERE<span class="jp">運休 ・ 雪の中</span></h2>
    <div class="sub">At <b>${st.name}</b> the delay finally wins. You wrap the passengers in blankets,
      pour the last of the tea, and write the report by lantern light. The next conductor
      will read your logbook — and do better.</div>
    <div class="endflex"><div class="medal"><div class="ms">${G.score.toLocaleString()}</div>
-     <div class="ml">PASSENGERS<br>SERVED</div><div class="mk">🕐</div></div>
+     <div class="ml">PASSENGERS<br>SERVED</div><div class="mk"></div></div>
    ${ledgerHTML()}</div>
-   <div style="margin-top:20px"><button class="bigbtn" id="againBtn" data-primary>🚂 Next night, next train (Enter)</button></div>`);
+   <div style="margin-top:20px"><button class="bigbtn" id="againBtn" data-primary>◆ Next night, next train (Enter)</button></div>`);
   $('againBtn').addEventListener('click',startRun);render();
 }
 
@@ -1714,7 +1888,7 @@ function stageCover(){
                STATIONS[4].foe.moves[1],STATIONS[4].foe.moves[2]];
   $('log').innerHTML='';
   log('<b>— Station 5/8 · Blizzard Pass 吹雪峠 · scheduled 01:30 —</b>','head');
-  log('<span class="sys">🌨️ <b>The Blizzard Herald</b> knocks on every window, trouble cards face-up.</span>');
+  log('<span class="sys"> <b>The Blizzard Herald</b> knocks on every window, trouble cards face-up.</span>');
   log('Punched <b>Ticket Punch</b> 🎟️ — the Disruption reels for <span class="dmg">9 damage</span>.');
   log('Served <b>Blanket Service</b> 🧣 — <span class="good">+8 Satisfaction</span>. The carriage sighs happily.');
   log('💨 <b>White Gust</b>: 13 delay crashes in — Satisfaction absorbs 8, <span class="dmg">Punctuality -5 (now 24/32)</span>.');
@@ -1724,10 +1898,10 @@ function stageCover(){
   log('<span class="sys">Turn 4. Next: <b>💨 White Gust</b> — but the LETHAL tag says finish it now.</span>');
   render();$('banner').style.display='none';$('log').scrollTop=0;
   const slam=$('slam');slam.style.display='flex';
-  slam.style.left='36.5%';slam.style.top='29%';slam.style.width='150px';slam.style.height='150px';
-  slam.style.margin='-75px 0 0 -75px';slam.style.transform='rotate(-13deg)';
-  slam.style.opacity='.94';slam.querySelector('.sj').style.fontSize='44px';
-  [['-13',528,282,'#ff9a7d',54],['+11 😊',306,468,'#8fe3da',36]].forEach(([t,x,y,c,s])=>{
+  slam.style.left='25.5%';slam.style.top='29%';slam.style.width='96px';slam.style.height='96px';
+  slam.style.margin='-48px 0 0 -48px';slam.style.transform='rotate(-13deg)';
+  slam.style.opacity='.94';slam.querySelector('.sj').style.fontSize='30px';slam.querySelector('.se').style.display='none';
+  [['-13',438,205,'#ff9a7d',54],['+11',226,430,'#8fe3da',36]].forEach(([t,x,y,c,s])=>{
     const el=document.createElement('div');el.className='floater';el.textContent=t;
     el.style.cssText=`left:${x}px;top:${y}px;color:${c};font-size:${s}px;animation:none;opacity:1`;
     $('floaters').appendChild(el)});
@@ -1755,10 +1929,10 @@ function stageEnd(win){
 /* ---------- boot ---------- */
 renderTrain();renderRoute();
 $('titleCards').innerHTML=
-  `<div style="zoom:.8;transform:rotate(-3deg)">${cardHTML(inst('goldenpunch'))}<div class="cap">YOUR TICKETS — punch &amp; stamp</div></div>
-   <div style="zoom:.8">${cardHTML(inst('punchpour'))}<div class="cap">検札 STAMP COMBOS</div></div>
-   <div style="zoom:.8;transform:rotate(1.5deg)">${cardHTML(inst('curtain'))}<div class="cap">SATISFACTION — absorb delay</div></div>
-   <div style="zoom:.8;transform:rotate(3deg)">${enemyCardHTML(STATIONS[7].foe.moves[0],0)}<div class="cap">THEIR TROUBLE — always face-up</div></div>`;
+  `<div >${cardHTML(inst('goldenpunch'))}<div class="cap">YOUR TICKETS — punch &amp; stamp</div></div>
+   <div >${cardHTML(inst('punchpour'))}<div class="cap">検札 STAMP COMBOS</div></div>
+   <div >${cardHTML(inst('curtain'))}<div class="cap">SATISFACTION — absorb delay</div></div>
+   <div >${enemyCardHTML(STATIONS[7].foe.moves[0],0)}<div class="cap">THEIR TROUBLE — always face-up</div></div>`;
 $('titleFoot').innerHTML+=G.best>0?`<br>Best run so far: <b>${G.best.toLocaleString()} passengers served</b>`:'';
 const shot=params.get('shot');
 if(shot==='cover')stageCover();
