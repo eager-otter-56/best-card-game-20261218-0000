@@ -703,6 +703,34 @@ button{font-family:inherit;cursor:pointer}
 #log{justify-content:space-evenly}
 .logline{font-size:13.8px;line-height:1.34;padding:4px 0}
 .ledger{font-size:14.8px;line-height:1.34;padding:8px 24px}
+
+/* ===== v7 scene card art + rarity frames ===== */
+#logcol{width:196px}#leftcol{width:322px}
+#status{padding:9px 12px}#log{padding:10px 12px}
+.card{border-width:3px}
+.card::after{content:"";position:absolute;inset:0;border-radius:10px;pointer-events:none;z-index:3;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.20) 45%,rgba(255,217,138,.28) 52%,transparent 68%);
+  mix-blend-mode:screen}
+.card.r-common{border-color:#8fb4c9;box-shadow:inset 0 0 0 2px rgba(143,180,201,.55),0 10px 22px rgba(0,0,0,.5)}
+.card.r-uncommon{border-color:#9a6bc0;box-shadow:inset 0 0 0 2px rgba(154,107,192,.6),0 0 16px rgba(122,74,140,.45),0 10px 22px rgba(0,0,0,.5)}
+.card.r-rare{border-color:#e9b84e;box-shadow:inset 0 0 0 2px rgba(255,217,138,.85),0 0 22px rgba(242,176,78,.55),0 12px 26px rgba(0,0,0,.55)}
+.card.r-power{border-color:#e08a3e;box-shadow:inset 0 0 0 2px rgba(224,138,62,.7),0 0 18px rgba(217,138,31,.5),0 10px 22px rgba(0,0,0,.5)}
+.card.r-trouble{border-color:#a9d8ec;box-shadow:inset 0 0 0 2px rgba(169,216,236,.75),0 0 18px rgba(127,216,232,.45),0 10px 22px rgba(0,0,0,.5)}
+.card .rgem{position:absolute;top:8px;right:26px;width:15px;height:15px;transform:rotate(45deg);z-index:6;
+  border:2px solid #fff3d6;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.card.r-common .rgem{background:radial-gradient(circle at 35% 30%,#e8f4fa,#7fa8c0)}
+.card.r-uncommon .rgem{background:radial-gradient(circle at 35% 30%,#e6ccff,#7a4a9c)}
+.card.r-rare .rgem{background:radial-gradient(circle at 35% 30%,#fff3c9,#e9a83e)}
+.card.r-power .rgem{background:radial-gradient(circle at 35% 30%,#ffe0b8,#d97a1e)}
+.card.r-trouble .rgem{background:radial-gradient(circle at 35% 30%,#ffffff,#7fd8e8)}
+.card .cname{min-height:36px;padding-right:44px}
+.card .cart{height:148px;margin-bottom:6px}
+.card .ctext{font-size:14px;min-height:30px}
+.kwrow{min-height:19px}
+.card .stampmark{top:186px}
+.ecard .cart{height:86px}
+.ecard .cname{min-height:36px}
+#deckgrid .card .cart{height:104px}
 </style>
 </head>
 <body>
@@ -1237,6 +1265,56 @@ face:'<circle cx="80" cy="56" r="42"/><circle cx="64" cy="50" r="5"/><circle cx=
 const CARD_MOTIF={punch:'ticket',tea:'tea',lantern:'lantern',whistle:'whistle',doublepunch:'punch',heavystamp:'stamp',blanket:'blanket',towel:'towel',coal:'coal',timetable:'timetable',upgrade_seat:'seat',umbrella:'umbrella',flare:'flare',lostfound:'suitcase',cocoa:'cocoa',sprint:'boot',firstclass:'crown',rapidpunch:'burst',curtain:'curtain',feast:'feast',boiler:'boiler',lanterns:'lantern',draught:'moon',fault:'wrench',punchpour:'teapot',express:'train',ironshovel:'shovel',choir:'choir',brake:'brake',snowplough:'plough',goldenpunch:'burst',midnight:'train',grandtour:'map',blizzardlantern:'lantern',oath:'oath',clockback:'clock',allaboard:'megaphone',royalsleeper:'bed',whistlesolo:'choir',stampalbum:'album',lastlantern:'candle',soggy:'soggy',frozen:'frozen'};
 const KEEP_MOTIF={brasswhistle:'whistle',woolblanket:'blanket',thermos:'thermos',signallamp:'signal',punchcase:'case',luckyticket:'clover'};
 function motifSVG(kind,cls){return `<svg class="${cls||''}" viewBox="0 0 160 112" aria-hidden="true"><g fill="rgba(255,217,138,.13)" stroke="#ffd98a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${MOTIF[kind]||MOTIF.ticket}</g><g fill="#fff3d6" opacity=".85"><circle cx="24" cy="18" r="2.4"/><circle cx="136" cy="24" r="2.8"/><circle cx="124" cy="94" r="2.2"/><circle cx="34" cy="98" r="2"/></g></svg>`}
+
+/* ---------- v7 layered scene card art ---------- */
+let _sceneN=0;
+const SCENE_PAL={
+ warm:['#3a1f3f','#7a2e3a','#c96a2e','#ffd98a'],
+ punch:['#1a1440','#5b1f4a','#c93a2e','#ffe9b8'],
+ snow:['#0a1c3a','#14406e','#3a7ab0','#dff4ff'],
+ travel:['#101c46','#1d3268','#2f6f8f','#ffd98a'],
+ night:['#0d1436','#22305f','#4a5a9c','#ffd98a']};
+function sceneCat(kind){
+ if(['tea','cocoa','teapot','feast','blanket','towel','candle','lantern','bed','curtain','seat','thermos','face'].includes(kind))return'warm';
+ if(['punch','burst','stamp','ticket','flare','megaphone','oath','album','clover','case'].includes(kind))return'punch';
+ if(['gust','frozen','storm','fox','door','shield','trouble','umbrella','soggy','boot','shovel','plough'].includes(kind))return'snow';
+ if(['train','map','clock','timetable','signal','gear','brake','wrench','coal','boiler','suitcase','crown'].includes(kind))return'travel';
+ return'night'}
+function sceneSVG(kind){
+ const cat=sceneCat(kind),pal=SCENE_PAL[cat],id='sg'+(++_sceneN);
+ const stars=[[18,16,2.2],[52,10,1.6],[96,14,2],[132,20,1.7],[146,44,1.5],[30,42,1.4],[118,8,1.4]]
+   .map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="#fff3d6" opacity=".9"/>`).join('');
+ const snow=[[14,58],[40,74],[70,52],[104,70],[138,56],[56,88],[124,90],[88,34]]
+   .map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.1" fill="#eaf6ff" opacity=".85"/>`).join('');
+ let mid='';
+ if(cat==='warm')mid=`<path d="M14 112V44Q14 14 44 14h72q30 0 30 30v68" fill="none" stroke="rgba(255,217,138,.55)" stroke-width="5"/>
+   <path d="M80 14v98M14 62h132" stroke="rgba(255,217,138,.35)" stroke-width="3.5"/>
+   <circle cx="80" cy="26" r="17" fill="${pal[3]}" opacity=".30"/><path d="M80 4v10" stroke="${pal[3]}" stroke-width="3"/>
+   <path d="M0 112q26-20 44-6t36 2 40-4 40 8v0Z" fill="rgba(10,6,20,.55)"/>
+   <circle cx="30" cy="100" r="10" fill="rgba(8,5,18,.8)"/><circle cx="132" cy="102" r="9" fill="rgba(8,5,18,.8)"/>`;
+ else if(cat==='punch')mid=`<g stroke="${pal[3]}" stroke-width="4" opacity=".5" stroke-linecap="round">
+   <path d="M80 58L8 10M80 58L80 2M80 58l72-48M80 58L2 62M80 58l156 4M80 58L26 112M80 58l108 54"/></g>
+   <circle cx="80" cy="58" r="40" fill="${pal[3]}" opacity=".22"/><circle cx="80" cy="58" r="27" fill="#fff3d6" opacity=".20"/>
+   <path d="M0 112h160l-14-16H14Z" fill="rgba(10,6,20,.5)"/>`;
+ else if(cat==='snow')mid=`<path d="M0 84q30-26 62-12t58-6 40 10v36H0Z" fill="rgba(223,244,255,.34)"/>
+   <path d="M0 98q36-18 76-8t84 2v20H0Z" fill="rgba(234,246,255,.5)"/>
+   <path d="M6 30q34-14 62-4M96 18q30-8 56 6M20 52q28-10 52-2" fill="none" stroke="#dff4ff" stroke-width="4" opacity=".65" stroke-linecap="round"/>
+   <path d="M128 84l10-34 10 34M18 88l8-28 8 28" fill="rgba(8,24,48,.75)"/>`;
+ else if(cat==='travel')mid=`<circle cx="132" cy="26" r="15" fill="#fff3d6" opacity=".92"/><circle cx="126" cy="22" r="13" fill="${pal[1]}" opacity=".55"/>
+   <path d="M0 78q34-22 70-12t90 2v44H0Z" fill="rgba(6,10,30,.62)"/>
+   <path d="M0 100h160M10 112l46-12M150 112l-46-12M52 112l14-12M108 112l-14-12" stroke="${pal[3]}" stroke-width="3.5" opacity=".7"/>
+   <rect x="8" y="58" width="34" height="20" rx="4" fill="rgba(8,12,34,.8)"/><rect x="13" y="63" width="10" height="9" fill="${pal[3]}" opacity=".9"/><rect x="27" y="63" width="10" height="9" fill="${pal[3]}" opacity=".7"/>`;
+ else mid=`<circle cx="130" cy="28" r="16" fill="#fff3d6" opacity=".9"/><circle cx="124" cy="24" r="14" fill="${pal[1]}" opacity=".5"/>
+   <path d="M0 86q40-24 84-12t76 4v34H0Z" fill="rgba(6,10,30,.6)"/>
+   <path d="M14 112V52q0-20 22-20h88q22 0 22 20v60" fill="none" stroke="rgba(255,217,138,.4)" stroke-width="4"/>`;
+ return `<svg viewBox="0 0 160 112" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="${pal[0]}"/><stop offset=".55" stop-color="${pal[1]}"/><stop offset="1" stop-color="${pal[2]}"/></linearGradient>
+  <radialGradient id="${id}g"><stop offset="0" stop-color="${pal[3]}" stop-opacity=".55"/><stop offset="1" stop-color="${pal[3]}" stop-opacity="0"/></radialGradient></defs>
+  <rect width="160" height="112" fill="url(#${id})"/>${stars}
+  <ellipse cx="80" cy="56" rx="66" ry="48" fill="url(#${id}g)"/>${mid}${cat==='warm'?'':snow}
+  <g transform="translate(80 58) scale(.92) translate(-80 -58)" fill="rgba(255,243,214,.20)" stroke="${pal[3]}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${MOTIF[kind]||MOTIF.ticket}</g>
+  <rect width="160" height="112" fill="none" stroke="rgba(255,217,138,.35)" stroke-width="3"/></svg>`}
 function moveMotif(name,kind){const n=name.toLowerCase();
  if(/fox|tail|bite/.test(n))return'fox';if(/gust|wind|storm|blizzard|white/.test(n))return'gust';
  if(/snow|ice|frozen|rime|chill/.test(n))return'frozen';if(/door|platform|announcement/.test(n))return'door';
@@ -1276,10 +1354,10 @@ function cardHTML(ins,opts){opts=opts||{};const d=CARDS[ins.id];
     ${opts.key?`<span class="keyhint">${opts.key}</span>`:''}${opts.extra||''}
     <div class="stub"><span class="cost">${d.unplayable?'—':d.c}</span>
       <span class="vert">${d.t.toUpperCase()}</span></div>
-    <span class="punchhole" style="top:12px"></span><span class="punchhole" style="top:34px"></span>
+    <span class="rgem"></span><span class="punchhole" style="top:12px"></span><span class="punchhole" style="top:34px"></span>
     <div class="cname">${d.n}</div>
     <div class="ctype">${d.r==='power'?'Power':d.r} · ${d.t}</div>
-    <div class="cart">${motifSVG(CARD_MOTIF[ins.id])}</div>
+    <div class="cart">${sceneSVG(CARD_MOTIF[ins.id])}</div>
     <div class="ctext">${conciseText(d,ins)}</div>${keywordChips(d)}
     ${d.stamp?'<div class="stampmark jp">検</div>':''}${orbs}</div>`}
 function enemyCardHTML(mv,idx){const[name,icon,kind,amt]=mv;
@@ -1288,10 +1366,10 @@ function enemyCardHTML(mv,idx){const[name,icon,kind,amt]=mv;
     ${idx===0?'<span class="nexttag">▶ NEXT MOVE</span>':''}
     <div class="stub"><span class="cost">${kind==='atk'||kind==='atkweak'?amt:'!'}</span>
       <span class="vert">TROUBLE</span></div>
-    <span class="punchhole" style="top:12px"></span>
+    <span class="rgem"></span><span class="punchhole" style="top:12px"></span>
     <div class="cname">${name}</div>
     <div class="ctype">Disruption · ${kind==='atk'?'Attack':kind}</div>
-    <div class="cart">${motifSVG(moveMotif(name,kind))}</div>
+    <div class="cart">${sceneSVG(moveMotif(name,kind))}</div>
     <div class="ctext">${MOVE_TXT[kind](amt)}</div></div>`}
 
 /* ---------- train log ledger ---------- */
