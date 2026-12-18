@@ -342,6 +342,243 @@ button{font-family:inherit;cursor:pointer}
 .helpcols>div{flex:1}.helpcols h4{color:var(--amber2);letter-spacing:.16em;font-size:16px;margin-bottom:8px}
 .helpcols b{color:#fff3d6}.helpcols .k{display:inline-block;background:#141a3d;border:1.5px solid var(--line);
   border-bottom-width:3px;border-radius:6px;padding:0 8px;font-family:'Courier New',monospace;font-size:15px}
+
+/* ===== v2 scene-first overhaul ===== */
+#stage{background:radial-gradient(900px 520px at 72% 18%,#2a4a72 0%,transparent 60%),
+  radial-gradient(760px 560px at 16% 62%,#5a3a1e 0%,transparent 58%),
+  linear-gradient(180deg,#16224e 0%,#101736 46%,#0a0f2c 100%)}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;
+  background:radial-gradient(115% 90% at 50% 42%,transparent 58%,rgba(2,4,16,.55) 100%)}
+#stage.shake{animation:stageshk .45s}@keyframes stageshk{0%,100%{transform:none}
+  20%{transform:translate(-9px,4px)}45%{transform:translate(8px,-5px)}70%{transform:translate(-5px,-2px)}}
+#snow{opacity:.95;z-index:7}
+.panel{background:linear-gradient(180deg,rgba(46,40,74,.94),rgba(26,24,54,.96));
+  border-color:#57497e;box-shadow:inset 0 1px 0 rgba(255,217,138,.22),0 10px 28px rgba(0,0,0,.45)}
+#mid{height:584px}#bottom{height:294px}
+#leftcol{width:398px}#logcol{width:336px}
+#log{padding:12px 15px 14px}
+.logline{font-size:17px;line-height:29px}
+/* carriage interior scene */
+#scene{height:336px;border-color:#8a6d3b;
+  background:radial-gradient(420px 240px at 68% 30%,rgba(255,190,90,.5),transparent 65%),
+   repeating-linear-gradient(90deg,#4a2f18 0 46px,#3c2612 46px 92px),
+   linear-gradient(180deg,#5a3a1e,#2e1c0c)}
+#scene .moon{box-shadow:0 0 60px 26px rgba(255,233,184,.35)}
+#scene .hills{opacity:.35}
+#conductorFig{position:absolute;left:2px;bottom:30px;width:152px;z-index:4;
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.6));animation:hover 3.6s ease-in-out infinite}
+#conductorFig svg{width:100%;height:auto;display:block}
+#train{left:140px}
+.car{background:linear-gradient(180deg,#6e4a26,#402a12);border-color:#1c1006}
+.car .cname{color:#ffd98a}
+#status{background:linear-gradient(180deg,rgba(74,47,24,.96),rgba(44,28,14,.97));border-color:#8a6d3b}
+#gaugebox,#turnbox{background:linear-gradient(180deg,rgba(74,47,24,.96),rgba(44,28,14,.97));border-color:#8a6d3b}
+/* enemy scene band */
+#enemy{height:312px;border-color:#7a4a3a;padding:12px 18px;
+  background:radial-gradient(360px 300px at 24% 42%,rgba(127,216,232,.34),transparent 66%),
+   radial-gradient(520px 260px at 88% 0%,rgba(228,87,61,.28),transparent 60%),
+   linear-gradient(115deg,#0e2a44 0%,#14365a 42%,#1b2347 78%,#241a44 100%)}
+#enemy::before{content:"";position:absolute;inset:auto 0 0 0;height:74px;pointer-events:none;
+  background:radial-gradient(420px 90px at 18% 115%,rgba(230,244,255,.85) 58%,transparent 60%),
+   radial-gradient(520px 100px at 62% 122%,rgba(205,232,250,.75) 58%,transparent 60%),
+   radial-gradient(380px 84px at 96% 118%,rgba(230,244,255,.8) 58%,transparent 60%)}
+#efig{width:288px;z-index:2}
+#efig .halo{width:274px;height:274px;margin:0 auto;background:radial-gradient(circle,rgba(127,216,232,.30),rgba(127,216,232,.02) 68%)}
+#efig .halo svg{width:100%;height:100%;display:block}
+#efig .etag{position:absolute;left:50%;transform:translateX(-50%);bottom:2px;white-space:nowrap;
+  background:rgba(8,12,32,.85);border:1.5px solid var(--verm2);border-radius:8px;padding:3px 14px;
+  font-size:14px;color:#ffb59d}
+#einfo{z-index:2}
+#ename{display:inline-block;align-self:flex-start;background:linear-gradient(180deg,#0f3a3a,#0a2a2e);
+  border:3px solid #c9a24e;border-radius:10px;padding:7px 20px 9px;font-size:32px;white-space:nowrap;
+  box-shadow:0 8px 20px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,217,138,.25)}
+#ename .jp{color:#a9ece5}
+#delayboard{background:rgba(5,8,24,.92);border-color:#c9a24e}
+#lethal{font-size:17.5px;white-space:nowrap;text-align:center;padding:6px 10px}
+/* bigger cards, richer art */
+.card{width:188px;height:264px}
+.card .cname{font-size:20.5px}
+.card .cart{height:98px;font-size:58px;border-color:rgba(90,64,20,.6);
+  box-shadow:inset 0 0 0 3px rgba(255,250,235,.35),inset 0 -18px 28px rgba(60,30,0,.35)}
+.card .cart::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 38%,rgba(255,255,240,.75),transparent 46%),
+   repeating-conic-gradient(from -18deg at 50% 120%,rgba(255,255,255,.20) 0 7deg,transparent 7deg 16deg)}
+.card .cart::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;
+  background:linear-gradient(180deg,transparent,rgba(40,20,60,.38));
+  clip-path:polygon(0 62%,16% 30%,34% 58%,52% 18%,70% 52%,86% 26%,100% 58%,100% 100%,0 100%)}
+.card .cicon{position:relative;z-index:2;filter:drop-shadow(0 7px 7px rgba(50,20,0,.55))}
+.card .ctext{font-size:16px}
+.ecard{width:170px;height:228px}.ecard .cart{height:74px;font-size:50px}
+#hand .card{margin:0 -16px}
+#hand{transform:translateY(-20px)}
+#ehand{gap:12px}
+/* stamp slam + confetti, clear of opponent hand */
+#slam{left:21%;top:33%;width:252px;height:252px;margin:-126px 0 0 -126px;
+  border-width:13px;background:radial-gradient(circle,rgba(255,248,230,.34),rgba(255,248,230,.05) 70%);
+  box-shadow:0 0 70px rgba(228,87,61,.55)}
+#slam .sj{font-size:76px}
+.confetti{position:absolute;z-index:69;width:13px;height:19px;border-radius:2px;pointer-events:none;
+  box-shadow:0 2px 5px rgba(0,0,0,.4)}
+.floater{text-shadow:0 3px 0 rgba(60,10,0,.85),0 7px 16px rgba(0,0,0,.8)}
+/* title key art */
+#titleScr{background:#0a1030}
+#titleArt{position:absolute;inset:0}
+#titleArt svg{width:100%;height:100%;display:block}
+#titleScr .tinner{padding-top:30px;z-index:2}
+#titleScr h1{font-size:102px;background:linear-gradient(180deg,#fff6d8 8%,#ffd98a 38%,#c98f2e 62%,#ffe9b8 88%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 5px 0 rgba(90,50,5,.9)) drop-shadow(0 14px 30px rgba(0,0,0,.75))}
+#titleScr h1 .jp{color:#ffd98a;-webkit-text-fill-color:#ffd98a}
+#titleScr .over{color:#ffe9b8;text-shadow:0 3px 12px #000}
+#titleScr .tag{color:#fff3d6;text-shadow:0 2px 10px #000;font-size:22.5px}
+#titleTrain{display:none}
+#titleScr .menu{margin-top:192px;background:linear-gradient(180deg,rgba(74,47,24,.94),rgba(44,28,14,.96));
+  border:3px solid #c9a24e;border-radius:14px;padding:16px 26px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+#titleCards{margin-top:-30px;gap:44px;transform:scale(.66)}
+#titleCards .cap{color:#ffe9b8;text-shadow:0 2px 8px #000;font-size:15px}
+#titleScr .foot{color:#e8e2cd;text-shadow:0 2px 8px #000;margin-top:-34px;font-size:14.5px;background:rgba(8,12,32,.78);border:1.5px solid #c9a24e;border-radius:11px;padding:8px 26px}
+/* sheets: conductor's desk */
+.sheet{width:1340px;padding:22px 44px 26px;background:radial-gradient(700px 300px at 50% 0%,rgba(255,190,90,.28),transparent 62%),
+  repeating-linear-gradient(90deg,#4a2f18 0 58px,#3c2612 58px 116px),
+  linear-gradient(180deg,#54371c,#2e1c0c);border:3px solid #c9a24e}
+.sheet .sub{color:#f6ecd4}
+.choices{gap:34px;margin:20px 0 10px}
+.choices .card{transform:scale(1.07)}
+.choices .card:hover{transform:translateY(-16px) scale(1.14)}
+.deskprops{display:flex;justify-content:center;align-items:flex-end;gap:56px;margin:2px 0 -6px}
+.deskprops svg{height:86px;width:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+.ledger{width:620px;background:repeating-linear-gradient(180deg,rgba(251,243,221,.94) 0 31px,rgba(190,160,110,.5) 31px 32px);
+  color:#453318;border-color:#8a6d3b}
+.ledger b{color:#a52a1c}
+.endscene{border-radius:14px;overflow:hidden;border:3px solid #c9a24e;margin-bottom:16px;
+  box-shadow:0 16px 36px rgba(0,0,0,.55)}
+.endscene svg{display:block;width:100%;height:214px}
+.endflex{display:flex;gap:30px;align-items:center;justify-content:center}
+.medal{flex:0 0 auto;width:238px;height:238px;border-radius:50%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;color:#5a3a08;
+  background:radial-gradient(circle at 36% 30%,#fff6d8,#ffd98a 42%,#c98f2e 78%,#8a5f14);
+  border:6px solid #7a4a12;box-shadow:0 18px 40px rgba(0,0,0,.6),inset 0 0 0 5px rgba(255,246,216,.65)}
+.medal .ms{font-size:54px;font-weight:bold;line-height:1}
+.medal .ml{font-size:15px;letter-spacing:.22em;margin-top:6px}
+.medal .mk{font-size:30px;margin-top:8px}
+
+/* ===== v3 top-50 grammar polish ===== */
+.hporb{position:absolute;z-index:9;width:96px;height:96px;border-radius:50%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;color:#fff;border:4px solid #ffd98a;line-height:1;
+  box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 0 0 3px rgba(255,243,214,.35)}
+.hporb .hn{font-size:34px;font-weight:bold;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+.hporb .hl{font-size:13px;letter-spacing:.14em;opacity:.95;margin-top:3px}
+#phpOrb{left:288px;bottom:14px;width:88px;height:88px;background:radial-gradient(circle at 35% 28%,#ff9a7d,#c93a2e 72%)}
+#ehpOrb{left:224px;bottom:12px;background:radial-gradient(circle at 35% 28%,#b18cff,#5b3570 72%)}
+#steampips{display:flex;gap:8px;margin:2px 0 0}
+#steampips .pip{width:19px;height:19px;transform:rotate(45deg);border:2.5px solid #ffd98a;
+  background:rgba(20,14,6,.85);border-radius:4px}
+#steampips .pip.on{background:radial-gradient(circle,#fff3d6,#f2b04e 70%);
+  box-shadow:0 0 14px 3px rgba(242,176,78,.75)}
+#turnstrip{position:absolute;left:50%;transform:translateX(-50%);top:-20px;z-index:25;display:flex;gap:18px;
+  align-items:center;background:linear-gradient(180deg,rgba(24,20,58,.97),rgba(10,12,36,.97));
+  border:2.5px solid #c9a24e;border-radius:999px;padding:8px 30px;font-size:19px;letter-spacing:.13em;
+  color:#ffe9b8;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.6)}
+#turnstrip .yt{font-weight:bold;color:#fff}
+#turnstrip .chain{color:#ffb59d}
+#turnstrip .cdot{color:#5a548e;font-size:22px}
+#turnstrip .cdot.on{color:#ff6a4d;text-shadow:0 0 10px rgba(228,87,61,.9)}
+.ecard{width:146px;height:214px}
+.ecard .cart{height:62px;font-size:42px}
+.ecard .cname{font-size:16.5px;min-height:38px}
+.ecard .ctext{font-size:13.5px}
+#ehand{gap:10px}
+.eslot{width:146px;height:214px;flex:0 0 auto;border:3px dashed rgba(169,236,229,.38);border-radius:14px;
+  background:rgba(18,26,64,.32);display:flex;align-items:center;justify-content:center;
+  color:rgba(169,236,229,.45);font-size:15px;letter-spacing:.2em}
+.card .orb{position:absolute;bottom:9px;width:47px;height:47px;border-radius:50%;z-index:4;
+  display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;color:#fff;
+  border:3px solid #fff3d6;box-shadow:0 6px 14px rgba(0,0,0,.45);text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.card .orb.atk{left:45px;background:radial-gradient(circle at 35% 28%,#ffb35c,#d95d1e 75%)}
+.card .orb.def{right:8px;background:radial-gradient(circle at 35% 28%,#5fd3c4,#1e7a74 75%)}
+.card .orb.heal{background:radial-gradient(circle at 35% 28%,#ff9ab8,#c93a5e 75%)}
+.card .cserial{left:98px;bottom:14px}
+.card .stampmark{bottom:62px}
+#lethal{max-width:100%;box-sizing:border-box;font-size:16.5px}
+#slam{left:11%;top:32%;width:176px;height:176px;margin:-88px 0 0 -88px}
+#slam .sj{font-size:56px}
+#slam .se{font-size:15px}
+.floater{text-shadow:0 2px 0 rgba(0,0,0,.75),0 0 16px rgba(0,0,0,.8);z-index:80}
+.endscene svg{height:118px}
+#sheetBox h2{font-size:47px;letter-spacing:.04em}
+.featrow{display:flex;gap:44px;justify-content:center;align-items:flex-end;margin:6px 0 14px}
+.featcard{display:flex;flex-direction:column;align-items:center}
+.featcard .card{zoom:.60;box-shadow:0 0 34px 6px rgba(242,176,78,.55),0 14px 28px rgba(0,0,0,.55)}
+.featcard .ped{width:170px;height:26px;margin-top:8px;border-radius:6px;
+  background:linear-gradient(180deg,#8a6d3b,#4a3312);border:2px solid #c9a24e;
+  box-shadow:0 8px 18px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;
+  color:#ffd98a;font-size:14px;letter-spacing:.24em}
+.medal{width:152px;height:152px}
+.medal .ms{font-size:37px}
+#titleCards{gap:34px;transform:scale(.62);margin-top:-60px;position:relative;z-index:5}
+#titleFoot{margin-top:30px}
+#titleCards .cap{background:rgba(8,10,30,.82);border-radius:999px;padding:3px 12px}
+
+/* ===== v4 GLM polish: scene, declutter, planning board ===== */
+#battleUI::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+   radial-gradient(340px 200px at 12% 30%,rgba(255,190,90,.20),transparent 70%),
+   radial-gradient(420px 240px at 52% 26%,rgba(127,216,232,.14),transparent 70%),
+   radial-gradient(360px 220px at 88% 32%,rgba(255,190,90,.16),transparent 70%),
+   repeating-linear-gradient(90deg,rgba(90,58,28,.20) 0 54px,rgba(46,28,12,.20) 54px 108px),
+   linear-gradient(180deg,rgba(20,16,44,.25),rgba(30,18,10,.45))}
+#mid,#bottom,#route{z-index:2}
+.panel{background:linear-gradient(180deg,rgba(37,47,94,.88),rgba(24,31,68,.90))}
+#scene::before{content:"";position:absolute;inset:34px 10px auto 10px;height:150px;pointer-events:none;opacity:.55;
+  background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(255,217,138,.35) 58px 64px,transparent 64px 122px),
+   radial-gradient(60px 44px at 15% 60%,rgba(255,217,138,.5),transparent 70%),
+   radial-gradient(60px 44px at 48% 60%,rgba(255,217,138,.45),transparent 70%),
+   radial-gradient(60px 44px at 82% 60%,rgba(255,217,138,.5),transparent 70%);
+  border-top:3px solid rgba(201,162,78,.5);border-bottom:3px solid rgba(201,162,78,.5)}
+#enemy{background:radial-gradient(460px 300px at 24% 42%,rgba(127,216,232,.34),transparent 68%),
+  linear-gradient(115deg,#0e2a44 0%,#14365a 42%,#1b2347 78%,#241a44 100%)}
+#efig{width:336px;margin-left:-14px}
+#efig .halo{width:322px;height:322px;margin-top:-30px;
+  background:radial-gradient(circle,rgba(169,236,229,.42),rgba(127,216,232,.05) 66%,transparent 72%)}
+#slam{left:36.5%;top:29%;width:158px;height:158px;margin:-79px 0 0 -79px;border-width:10px}
+#slam .sj{font-size:52px}#slam .se{font-size:14px;letter-spacing:.18em}
+#hand{transform:none}
+#handwrap{align-items:center;padding-bottom:4px}
+#hand .card{width:178px;height:250px;margin:0 -15px}
+#hand .card .cart{height:86px}
+#turnstrip{top:-27px}
+.ecard .nexttag{top:auto;bottom:-15px}
+#ehand{padding-bottom:18px}
+.clockdial svg{width:62px;height:62px;display:block;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.facemeter{font-size:52px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+#gauge{transform:scale(1.16);transform-origin:bottom center;margin-top:6px}
+#steamnum{font-size:34px}
+#lethal{font-size:20px;padding:8px 14px;box-shadow:0 0 26px rgba(228,87,61,.75)}
+.floater{text-shadow:0 0 18px rgba(255,180,90,.95),0 3px 0 rgba(60,10,0,.85),0 8px 20px rgba(0,0,0,.85)}
+#delayboard{padding:9px 14px 10px;border-width:3px;box-shadow:0 0 22px rgba(201,162,78,.35)}
+#delayboard .dh{font-size:14px;color:#ffd98a}
+.dbrow{display:flex;align-items:center;gap:10px;padding:3px 0;font-size:17px;color:#cfd6ff}
+.dbrow.now{font-size:20px;color:#ffe9b8;font-weight:bold}
+.dbwhen{flex:0 0 58px;font-size:12.5px;letter-spacing:.18em;color:#8a93c4}
+.dbrow.now .dbwhen{color:#ff9a7d}
+.dbicon{font-size:22px}.dbname{white-space:nowrap}
+.dbval{margin-left:auto;text-align:right;white-space:nowrap}
+
+#enemy{height:302px}
+.ecard{height:196px}.ecard .cart{height:52px;font-size:38px}
+.eslot{height:196px}
+.dbrow{font-size:15.5px;gap:8px}.dbrow.now{font-size:18px}
+.dbname{overflow:hidden;text-overflow:ellipsis}
+.dbval{font-size:.92em}
+.statrow .ic{flex:0 0 66px;display:flex;justify-content:center}
+#status .lab{white-space:nowrap}
+
+#efig{width:302px}#efig .halo{width:294px;height:294px}
+#ename{font-size:29px}
+#lethal{position:absolute;left:322px;right:16px;bottom:10px;z-index:5}
+#einfo{padding-bottom:52px;min-width:0;flex:1}
+.dbwhen{flex-basis:46px}.dbicon{font-size:19px}
+#hand .card .ctext{font-size:15px;padding-bottom:36px}
 </style>
 </head>
 <body>
@@ -365,24 +602,52 @@ button{font-family:inherit;cursor:pointer}
     <div id="leftcol">
       <div id="scene" class="panel">
         <div class="moon"></div><div class="hills"></div>
+        <div class="hporb" id="phpOrb"><div class="hn" id="phpOrbN">32</div><div class="hl">♥ TIME</div></div>
         <div id="conductorTag">🧑‍✈️ <b>You</b> — Conductor, Car 2</div>
-        <div id="train"></div>
+        <div id="conductorFig"><svg viewBox="0 0 200 310" aria-label="The conductor">
+<defs><linearGradient id="uni" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e4a7a"/><stop offset="1" stop-color="#16264a"/></linearGradient>
+<radialGradient id="lampg"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".95"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient></defs>
+<circle cx="158" cy="196" r="58" fill="url(#lampg)"/>
+<path d="M52 310 L60 196 Q62 158 100 152 Q138 158 140 196 L148 310 Z" fill="url(#uni)" stroke="#0c1830" stroke-width="4"/>
+<path d="M84 156 L100 196 L116 156 L108 310 L92 310 Z" fill="#f6ecd4"/>
+<path d="M92 176 L100 190 L108 176 L104 226 L96 226 Z" fill="#c93a2e"/>
+<g fill="#ffd98a"><circle cx="74" cy="206" r="5"/><circle cx="74" cy="234" r="5"/><circle cx="74" cy="262" r="5"/>
+<circle cx="126" cy="206" r="5"/><circle cx="126" cy="234" r="5"/><circle cx="126" cy="262" r="5"/></g>
+<path d="M60 190 Q22 160 26 108" fill="none" stroke="#223c66" stroke-width="26" stroke-linecap="round"/>
+<circle cx="27" cy="100" r="15" fill="#f0c297" stroke="#8a5a34" stroke-width="3"/>
+<g transform="rotate(-18 27 78)"><rect x="8" y="52" width="38" height="34" rx="7" fill="#c9a24e" stroke="#7a4a12" stroke-width="4"/>
+<rect x="17" y="38" width="20" height="20" rx="5" fill="#8a6d3b" stroke="#5a3a08" stroke-width="3"/>
+<circle cx="27" cy="69" r="8" fill="#fff3d6" stroke="#7a4a12" stroke-width="3"/></g>
+<path d="M140 196 Q176 210 172 248" fill="none" stroke="#223c66" stroke-width="26" stroke-linecap="round"/>
+<g><rect x="146" y="222" width="34" height="46" rx="6" fill="#2e2a26" stroke="#c9a24e" stroke-width="4"/>
+<rect x="153" y="230" width="20" height="26" rx="4" fill="#ffd98a"/><path d="M152 222 Q163 206 174 222" fill="none" stroke="#c9a24e" stroke-width="5"/></g>
+<circle cx="100" cy="108" r="46" fill="#f0c297" stroke="#8a5a34" stroke-width="4"/>
+<path d="M62 128 Q100 152 138 128 Q132 160 100 162 Q68 160 62 128Z" fill="#5a4632"/>
+<circle cx="84" cy="104" r="5.5" fill="#241a12"/><circle cx="116" cy="104" r="5.5" fill="#241a12"/>
+<path d="M74 90 Q84 84 94 90 M106 90 Q116 84 126 90" fill="none" stroke="#4a3420" stroke-width="4" stroke-linecap="round"/>
+<path d="M88 132 Q100 140 112 132" fill="none" stroke="#7a3a26" stroke-width="4" stroke-linecap="round"/>
+<path d="M50 84 Q54 34 100 32 Q146 34 150 84 L138 88 Q100 74 62 88 Z" fill="#16264a" stroke="#0c1830" stroke-width="4"/>
+<rect x="44" y="80" width="112" height="13" rx="6" fill="#0c1830"/>
+<rect x="52" y="66" width="96" height="10" fill="#c93a2e"/>
+<circle cx="100" cy="52" r="13" fill="#ffd98a" stroke="#7a4a12" stroke-width="3"/>
+<text x="100" y="59" text-anchor="middle" font-size="16" fill="#7a4a12" font-weight="bold">検</text>
+</svg></div><div id="train"></div>
         <div class="wheelrow" id="wheels"></div>
         <div class="groundline"></div>
       </div>
       <div id="status" class="panel">
-        <div class="statrow"><div class="ic">🕐</div>
-          <div><div class="lab">Punctuality 定時</div>
+        <div class="statrow"><div class="ic clockdial"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#fff3d6" stroke="#c9a24e" stroke-width="4"/><line x1="32" y1="7" x2="32" y2="13" stroke="#7a4a12" stroke-width="3" transform="rotate(0 32 32)"/><line x1="32" y1="7" x2="32" y2="13" stroke="#7a4a12" stroke-width="3" transform="rotate(30 32 32)"/><line x1="32" y1="7" x2="32" y2="13" stroke="#7a4a12" stroke-width="3" transform="rotate(60 32 32)"/><line x1="32" y1="7" x2="32" y2="13" stroke="#7a4a12" stroke-width="3" transform="rotate(90 32 32)"/><line x1="32" y1="7" x2="32" y2="13" stroke="#7a4a12" stroke-width="3" transform="rotate(120 32 32)"/><line x1="32" y1="7" x2="32" y2="13" stroke="#7a4a12" stroke-width="3" transform="rotate(150 32 32)"/><line x1="32" y1="7" x2="32" y2="13" stroke="#7a4a12" stroke-width="3" transform="rotate(180 32 32)"/><line x1="32" y1="7" x2="32" y2="13" stroke="#7a4a12" stroke-width="3" transform="rotate(210 32 32)"/><line x1="32" y1="7" x2="32" y2="13" stroke="#7a4a12" stroke-width="3" transform="rotate(240 32 32)"/><line x1="32" y1="7" x2="32" y2="13" stroke="#7a4a12" stroke-width="3" transform="rotate(270 32 32)"/><line x1="32" y1="7" x2="32" y2="13" stroke="#7a4a12" stroke-width="3" transform="rotate(300 32 32)"/><line x1="32" y1="7" x2="32" y2="13" stroke="#7a4a12" stroke-width="3" transform="rotate(330 32 32)"/><line id="clockNeedle" x1="32" y1="32" x2="32" y2="12" stroke="#c93a2e" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="#7a4a12"/></svg></div>
+          <div><div class="lab">Punctuality</div>
           <div class="val"><span id="hpNum">32</span><span style="font-size:18px;color:var(--mut)"> / 32</span>
           <span class="sub" id="hpWord">ON TIME</span></div></div>
           <div class="bar" id="hpbar"><i style="width:100%"></i></div></div>
-        <div class="statrow"><div class="ic">😊</div>
-          <div><div class="lab">Satisfaction 満足 (block)</div>
+        <div class="statrow"><div class="ic facemeter" id="satFace">😊</div>
+          <div><div class="lab">Satisfaction (block)</div>
           <div class="val" id="satNum">0</div></div>
           <div class="bar" id="satbar"><i style="width:0%"></i></div>
           <div class="sub" id="satNote"></div></div>
         <div id="stamps"></div>
-        <div><div class="lab" style="font-size:12.5px;letter-spacing:.22em;color:var(--mut)">KEEPSAKES 記念品</div>
+        <div><div class="lab" style="font-size:12.5px;letter-spacing:.22em;color:var(--mut)">KEEPSAKES</div>
           <div id="keeps"></div></div>
       </div>
     </div>
@@ -390,17 +655,18 @@ button{font-family:inherit;cursor:pointer}
     <div id="centre">
       <div id="enemy" class="panel">
         <div id="efig"><div class="halo" id="eEmoji">🌨️</div><div class="etag" id="eTag">THE DISRUPTION</div></div>
+        <div class="hporb" id="ehpOrb"><div class="hn" id="ehpOrbN">–</div><div class="hl">♥ HP</div></div>
         <div id="einfo">
           <div id="ename">—</div>
           <div id="ehpwrap"><div class="bar" id="ehpbar"><i style="width:100%"></i></div><div id="ehpnum">–</div></div>
           <div id="ebadges"></div>
-          <div id="delayboard"><div class="dh">⚠ DELAY BOARD — NEXT MOVE 遅延案内</div>
+          <div id="delayboard"><div class="dh">⚠ DELAY BOARD — PLAN AHEAD</div>
             <div class="db" id="intentTxt">—</div></div>
-          <div id="lethal">★ LETHAL — your hand can finish it this turn ★</div>
+          <div id="lethal">★ LETHAL — finish it this turn! ★</div>
         </div>
       </div>
       <div id="ehandwrap" class="panel">
-        <h3><span>Opponent's hand — trouble cards, face-up</span><span class="jp">相手の手札</span></h3>
+        <h3><span>Opponent's hand — trouble cards, face-up</span></h3>
         <div id="ehand"></div>
       </div>
     </div>
@@ -414,13 +680,13 @@ button{font-family:inherit;cursor:pointer}
   <div id="bottom">
     <div id="gaugebox" class="panel">
       <div id="gauge"><div class="arc"></div><div id="needle"></div><div class="hub"></div></div>
-      <div id="steamnum">3 / 3</div><div class="glab">Steam Pressure 蒸気</div>
+      <div id="steamnum">3 / 3</div><div id="steampips"></div><div class="glab">Steam Pressure</div>
       <div id="piles">
-        <div class="pile draw"><div class="pc" id="drawNum">0</div>Draw 山札</div>
-        <div class="pile disc"><div class="pc" id="discNum">0</div>Discard 捨札</div>
+        <div class="pile draw"><div class="pc" id="drawNum">0</div>Draw</div>
+        <div class="pile disc"><div class="pc" id="discNum">0</div>Discard</div>
       </div>
     </div>
-    <div id="handwrap"><div id="hand"></div></div>
+    <div id="handwrap"><div id="turnstrip"></div><div id="hand"></div></div>
     <div id="turnbox" class="panel">
       <div id="turnlab">Turn<b id="turnNum">1</b></div>
       <button id="lever" title="End turn (Space)"><span class="slot"></span>
@@ -435,7 +701,48 @@ button{font-family:inherit;cursor:pointer}
 <div id="floaters"></div>
 
 <!-- ======================= TITLE ======================= -->
-<div class="screen" id="titleScr"><div class="tinner">
+<div class="screen" id="titleScr"><div id="titleArt"><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1440"/><stop offset=".55" stop-color="#1c3468"/><stop offset="1" stop-color="#3a5a86"/></linearGradient>
+<linearGradient id="tbeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></linearGradient>
+<linearGradient id="tbody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31487a"/><stop offset="1" stop-color="#14224a"/></linearGradient></defs>
+<rect width="1600" height="1000" fill="url(#tsky)"/>
+<g fill="#fff3d6"><circle cx="140" cy="90" r="3"/><circle cx="360" cy="150" r="2.4"/><circle cx="620" cy="70" r="3"/><circle cx="900" cy="130" r="2.2"/><circle cx="1180" cy="80" r="3"/><circle cx="1420" cy="170" r="2.4"/><circle cx="240" cy="240" r="2"/><circle cx="760" cy="210" r="2"/><circle cx="1320" cy="260" r="2"/></g>
+<circle cx="1408" cy="128" r="62" fill="#f6ecd4"/><circle cx="1384" cy="112" r="54" fill="#16264e" opacity=".28"/>
+<path d="M0 560 L240 360 L430 520 L640 330 L880 540 L1080 380 L1300 540 L1600 400 L1600 1000 L0 1000Z" fill="#1a2c58"/>
+<path d="M0 640 L300 480 L560 620 L860 470 L1160 630 L1600 510 L1600 1000 L0 1000Z" fill="#122046"/>
+<g fill="#0a1838"><path d="M90 700 l34-120 34 120Z"/><path d="M170 720 l28-96 28 96Z"/><path d="M1330 710 l36-128 36 128Z"/><path d="M1430 730 l28-98 28 98Z"/><path d="M60 740 l26-88 26 88Z"/><path d="M1500 750 l30-104 30 104Z"/></g>
+<path d="M0 780 Q800 700 1600 790 L1600 1000 L0 1000Z" fill="#dfeaf6"/>
+<path d="M0 830 Q800 760 1600 840 L1600 1000 L0 1000Z" fill="#eef5fc"/>
+<g stroke="#8a93c4" stroke-width="7"><path d="M-40 900 L1640 838"/><path d="M-40 946 L1640 884"/></g>
+<g stroke="#5a4632" stroke-width="9"><path d="M120 884 l-8 58 M330 876 l-8 58 M540 868 l-8 58 M750 860 l-8 58 M960 852 l-8 58 M1170 844 l-8 58 M1380 836 l-8 58"/></g>
+<polygon points="1052,612 1600,540 1600,760 1052,700" fill="url(#tbeam)"/>
+<g><rect x="118" y="596" width="300" height="150" rx="16" fill="url(#tbody)" stroke="#0a1430" stroke-width="6"/>
+<rect x="438" y="596" width="300" height="150" rx="16" fill="url(#tbody)" stroke="#0a1430" stroke-width="6"/>
+<path d="M108 596 Q270 552 428 596Z" fill="#0e1a3e"/><path d="M428 596 Q590 552 748 596Z" fill="#0e1a3e"/>
+<g fill="#ffd98a" stroke="#0a1430" stroke-width="4">
+<rect x="140" y="622" width="56" height="72" rx="9"/><rect x="216" y="622" width="56" height="72" rx="9"/><rect x="292" y="622" width="56" height="72" rx="9"/>
+<rect x="460" y="622" width="56" height="72" rx="9"/><rect x="536" y="622" width="56" height="72" rx="9"/><rect x="612" y="622" width="56" height="72" rx="9"/></g>
+<g fill="#3a2612"><circle cx="168" cy="676" r="15"/><circle cx="320" cy="676" r="15"/><circle cx="564" cy="676" r="15"/><circle cx="640" cy="676" r="15"/></g>
+<rect x="118" y="712" width="620" height="16" fill="#c93a2e"/>
+<path d="M758 746 L758 560 L872 560 L872 746Z" fill="#1c2c58" stroke="#0a1430" stroke-width="6"/>
+<rect x="782" y="584" width="66" height="74" rx="9" fill="#ffd98a" stroke="#0a1430" stroke-width="4"/>
+<circle cx="815" cy="640" r="16" fill="#3a2612"/>
+<path d="M872 746 L872 618 Q872 576 930 572 L1010 572 Q1062 576 1062 640 L1062 746Z" fill="#22365f" stroke="#0a1430" stroke-width="6"/>
+<rect x="896" y="596" width="140" height="26" rx="12" fill="#c9a24e"/>
+<rect x="900" y="690" width="130" height="18" fill="#c93a2e"/>
+<circle cx="1046" cy="652" r="27" fill="#ffe9b8" stroke="#c9a24e" stroke-width="7"/>
+<path d="M916 572 L916 500 L964 500 L964 572Z" fill="#14224a" stroke="#0a1430" stroke-width="6"/>
+<ellipse cx="940" cy="492" rx="42" ry="17" fill="#0e1a3e"/>
+<g fill="#eef5fc" opacity=".92"><circle cx="920" cy="494" r="34"/><circle cx="872" cy="452" r="46"/><circle cx="806" cy="406" r="58"/><circle cx="724" cy="372" r="66"/><circle cx="632" cy="348" r="52"/></g>
+<g fill="#101c40" stroke="#c9a24e" stroke-width="5"><circle cx="190" cy="776" r="34"/><circle cx="340" cy="770" r="34"/><circle cx="520" cy="764" r="34"/><circle cx="660" cy="760" r="34"/><circle cx="820" cy="758" r="42"/><circle cx="972" cy="756" r="48"/></g>
+<g fill="#ffd98a"><circle cx="190" cy="776" r="9"/><circle cx="340" cy="770" r="9"/><circle cx="520" cy="764" r="9"/><circle cx="660" cy="760" r="9"/><circle cx="820" cy="758" r="11"/><circle cx="972" cy="756" r="12"/></g></g>
+<g><rect x="1246" y="470" width="16" height="330" fill="#0a1430"/><rect x="1186" y="452" width="140" height="18" rx="8" fill="#0a1430"/>
+<circle cx="1216" cy="500" r="19" fill="#e4573d" stroke="#0a1430" stroke-width="5"/>
+<circle cx="1272" cy="500" r="19" fill="#3fae6a" stroke="#0a1430" stroke-width="5"/>
+<circle cx="1216" cy="500" r="34" fill="#e4573d" opacity=".25"/><circle cx="1272" cy="500" r="34" fill="#3fae6a" opacity=".25"/></g>
+<g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".65">
+<path d="M180 300 l-46 20 M420 250 l-52 22 M700 300 l-46 20 M1020 260 l-52 22 M1280 330 l-46 20 M300 470 l-52 22 M1150 450 l-46 20 M540 430 l-46 20"/></g>
+</svg></div><div class="tinner">
   <div class="over">★ THE LAST TRAIN NORTH ★</div>
   <h1>THE NIGHT CONDUCTOR<span class="jp">夜 行 列 車 の 車 掌</span></h1>
   <div class="tag">Eight stations through the blizzard. Your tickets are your weapons,<br>
@@ -520,9 +827,12 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1)
 /* ---------- card pool: 36 tickets + 2 trouble cards ----------
    fields: cost, type, rarity, icon, art gradient, effect numbers.
    dmg/hits/block/draw/steam/heal/weak/vuln/power/exhaust/stamp       */
-const ART={punch:'linear-gradient(150deg,#f7d9a0,#e8a34e)',atk:'linear-gradient(150deg,#f3c1a0,#d96a4e)',
-  svc:'linear-gradient(150deg,#bfe6dd,#5fb8ab)',skill:'linear-gradient(150deg,#d9c8ee,#9678c4)',
-  power:'linear-gradient(150deg,#ffe2a8,#e09a2e)',trouble:'linear-gradient(150deg,#8a93c4,#4a548e)'};
+const ART={punch:'radial-gradient(circle at 78% 12%,#fff3d6,transparent 42%),linear-gradient(150deg,#f9dfae,#e8a34e 62%,#b96a1e)',
+  atk:'radial-gradient(circle at 80% 10%,#ffe9b8,transparent 40%),linear-gradient(150deg,#f6c9a8,#d96a4e 60%,#8e2f1e)',
+  svc:'radial-gradient(circle at 78% 12%,#eafff8,transparent 42%),linear-gradient(150deg,#cdeedd,#5fb8ab 62%,#2b7a74)',
+  skill:'radial-gradient(circle at 78% 12%,#f3eaff,transparent 42%),linear-gradient(150deg,#e2d2f2,#9678c4 62%,#5b3570)',
+  power:'radial-gradient(circle at 78% 10%,#fffbe8,transparent 44%),linear-gradient(150deg,#ffe9b8,#e09a2e 58%,#9a5f0e)',
+  trouble:'radial-gradient(circle at 78% 12%,#dfe8ff,transparent 40%),linear-gradient(150deg,#9aa6d4,#4a548e 62%,#232c5c)'};
 const CARDS={
  punch:    {n:'Ticket Punch',jp:'検札',c:1,t:'Punch',r:'common',i:'🎟️',a:'punch',dmg:6,stamp:1,
    x:'Deal <b>{dmg}</b>. <b>検札 Stamp.</b>'},
@@ -751,31 +1061,35 @@ function effVal(d,ins,k){let v=d[k]||0;if(ins&&ins.up){if(k==='dmg')v+=3;if(k===
   if(k==='heal')v+=2}return v}
 function cardText(d,ins){return d.x.replace(/\{(\w+)\}/g,(m,k)=>effVal(d,ins,k))}
 function cardHTML(ins,opts){opts=opts||{};const d=CARDS[ins.id];
-  const serial='No.'+String(1000+(ins.uid*137)%9000)+' · '+d.jp;
+  const serial='No.'+String(1000+(ins.uid*137)%9000);
+  const orbs=(d.dmg?`<span class="orb atk" title="Damage">${effVal(d,ins,'dmg')*(d.hits||1)}</span>`:'')+
+    (d.block?`<span class="orb def" title="Satisfaction">${effVal(d,ins,'block')}</span>`
+     :d.heal?`<span class="orb def heal" title="Punctuality restored">+${effVal(d,ins,'heal')}</span>`
+     :d.draw?`<span class="orb def" title="Draw">+${effVal(d,ins,'draw')}</span>`:'');
   return `<div class="card r-${d.r}${ins.up?' upgraded':''}${d.unplayable?' unplayable':''}${opts.cls||''}"
     ${opts.attrs||''} style="${opts.style||''}">
     ${opts.key?`<span class="keyhint">${opts.key}</span>`:''}${opts.extra||''}
     <div class="stub"><span class="cost">${d.unplayable?'—':d.c}</span>
-      <span class="vert">${d.t.toUpperCase()} ・ ${d.jp}</span></div>
+      <span class="vert">${d.t.toUpperCase()}</span></div>
     <span class="punchhole" style="top:12px"></span><span class="punchhole" style="top:34px"></span>
     <div class="cname">${d.n}</div>
-    <div class="ctype">${d.r==='power'?'Power':d.r} ${d.t}${d.stamp?' · 検札 STAMP':''}${d.exhaust?' · Exhaust':''}</div>
-    <div class="cart" style="background:${ART[d.a]}">${d.i}</div>
+    <div class="ctype">${d.r==='power'?'Power':d.r} ${d.t}${d.stamp?' · STAMP':''}${d.exhaust?' · Exhaust':''}</div>
+    <div class="cart" style="background:${ART[d.a]}"><span class="cicon">${d.i}</span></div>
     <div class="ctext">${cardText(d,ins)}</div>
-    ${d.stamp?'<div class="stampmark jp">検</div>':''}
+    ${d.stamp?'<div class="stampmark jp">検</div>':''}${orbs}
     <div class="cserial">${serial}</div></div>`}
 function enemyCardHTML(mv,idx){const[name,icon,kind,amt]=mv;
   const fake={id:'soggy',up:0,uid:idx+7};
   return `<div class="card ecard r-trouble${idx===0?' next':''}" style="--rot:${(idx-1.5)*2.2}deg">
     ${idx===0?'<span class="nexttag">▶ NEXT MOVE</span>':''}
     <div class="stub"><span class="cost">${kind==='atk'||kind==='atkweak'?amt:'!'}</span>
-      <span class="vert">TROUBLE ・ 故障</span></div>
+      <span class="vert">TROUBLE</span></div>
     <span class="punchhole" style="top:12px"></span>
     <div class="cname">${name}</div>
     <div class="ctype">Disruption · ${kind==='atk'?'Attack':kind}</div>
-    <div class="cart" style="background:${ART.trouble}">${icon}</div>
+    <div class="cart" style="background:${ART.trouble}"><span class="cicon">${icon}</span></div>
     <div class="ctext">${MOVE_TXT[kind](amt)}</div>
-    <div class="cserial">DELAY No.${idx+1} · 遅延</div></div>`}
+    <div class="cserial">DELAY No.${idx+1}</div></div>`}
 
 /* ---------- train log ledger ---------- */
 function clockStr(){const m=((G.clock%1440)+1440)%1440;
@@ -809,19 +1123,70 @@ function lethalNow(){if(!G.enemy)return false;
   return total>=G.enemy.hp+G.enemy.block}
 
 /* ---------- full battle render ---------- */
+
+/* ---------- enemy figures: looming SVG disruptions ---------- */
+function enemySVG(idx,e){
+  const P=[['#3a4a8c','#141c44','#ffd98a'],['#7a4a8c','#2a1440','#ffb59d'],
+    ['#2b7a9e','#0c2c44','#aef2ff'],['#2b7a74','#0c2c2a','#a9ece5'],
+    ['#3a7ab8','#10264a','#aef2ff'],['#8c5a2b','#33200c','#ffd98a'],
+    ['#4a3a7a','#180f38','#ff9a7d'],['#5a8cb8','#16264a','#ffffff']][idx]||['#3a7ab8','#10264a','#aef2ff'];
+  const acc=[
+   `<circle cx="150" cy="196" r="34" fill="#f6ecd4" stroke="#c9a24e" stroke-width="7"/>
+    <path d="M150 196 L150 172 M150 196 L168 206" stroke="#33240f" stroke-width="6" stroke-linecap="round"/>
+    <path d="M150 230 L150 262" stroke="#c9a24e" stroke-width="5"/><circle cx="150" cy="272" r="11" fill="#c9a24e"/>`,
+   `<path d="M104 62 L88 8 L128 40Z M196 62 L212 8 L172 40Z" fill="${P[0]}" stroke="${P[1]}" stroke-width="5"/>
+    <path d="M238 268 Q292 210 262 140 Q300 226 252 286Z M62 268 Q8 210 38 140 Q0 226 48 286Z" fill="${P[0]}" opacity=".85"/>
+    <circle cx="150" cy="206" r="17" fill="#ffd98a" stroke="#7a4a12" stroke-width="4"/><text x="150" y="214" text-anchor="middle" font-size="19" fill="#7a4a12" font-weight="bold">?</text>`,
+   `<path d="M150 150 L186 212 L150 282 L114 212Z" fill="#aef2ff" opacity=".9" stroke="#2b7a9e" stroke-width="5"/>
+    <path d="M150 150 L150 282 M114 212 L186 212" stroke="#2b7a9e" stroke-width="4"/>`,
+   `<circle cx="150" cy="208" r="30" fill="none" stroke="#a9ece5" stroke-width="6"/><path d="M150 188 L150 208 L166 218" stroke="#a9ece5" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+   `<path d="M100 50 L70 4 M84 28 L52 14 M90 38 L66 44 M200 50 L230 4 M216 28 L248 14 M210 38 L234 44" stroke="#dff4ff" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M150 168 L182 226 L150 284 L118 226Z" fill="#dff4ff" opacity=".92" stroke="#3a7ab8" stroke-width="5"/>`,
+   `<g fill="#c9a24e" stroke="#7a4a12" stroke-width="4">${[0,45,90,135,180,225,270,315].map(a=>
+      `<rect x="140" y="150" width="20" height="30" rx="5" transform="rotate(${a} 150 212)"/>`).join('')}
+    <circle cx="150" cy="212" r="42" fill="#8a6d3b"/><circle cx="150" cy="212" r="17" fill="#2e1c0c"/></g>`,
+   `<rect x="126" y="158" width="48" height="104" rx="14" fill="#14102c" stroke="#c9a24e" stroke-width="5"/>
+    <circle cx="150" cy="186" r="14" fill="#e4573d"/><circle cx="150" cy="222" r="14" fill="#f2b04e"/><circle cx="150" cy="252" r="11" fill="#3a4478"/>
+    <circle cx="150" cy="186" r="26" fill="#e4573d" opacity=".3"/>`,
+   `<path d="M84 40 L58 -6 M96 48 L84 0 M216 40 L242 -6 M204 48 L216 0" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+    <path d="M150 158 L194 232 L150 292 L106 232Z" fill="#ffffff" opacity=".95" stroke="#5a8cb8" stroke-width="5"/>`][idx]||'';
+  return `<svg viewBox="0 0 300 300" aria-label="${e.n}">
+  <defs><linearGradient id="cloak${idx}" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="${P[0]}"/><stop offset="1" stop-color="${P[1]}"/></linearGradient>
+  <radialGradient id="eglow${idx}"><stop offset="0" stop-color="${P[2]}" stop-opacity=".8"/>
+    <stop offset="1" stop-color="${P[2]}" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="150" cy="128" r="118" fill="url(#eglow${idx})"/>
+  <path d="M52 300 Q58 196 84 140 Q96 66 150 58 Q204 66 216 140 Q242 196 248 300
+    L218 278 L196 300 L172 276 L150 300 L128 276 L104 300 L82 278Z"
+    fill="url(#cloak${idx})" stroke="${P[1]}" stroke-width="5"/>
+  <path d="M84 150 Q30 128 18 74" fill="none" stroke="${P[0]}" stroke-width="30" stroke-linecap="round"/>
+  <path d="M216 150 Q270 128 282 74" fill="none" stroke="${P[0]}" stroke-width="30" stroke-linecap="round"/>
+  <g stroke="#dff4ff" stroke-width="7" stroke-linecap="round">
+    <path d="M18 74 L2 44 M24 80 L16 46 M34 84 L36 50"/><path d="M282 74 L298 44 M276 80 L284 46 M266 84 L264 50"/></g>
+  <ellipse cx="150" cy="104" rx="47" ry="54" fill="#0a1028"/>
+  <path d="M103 92 Q110 44 150 42 Q190 44 197 92 Q176 70 150 70 Q124 70 103 92Z" fill="${P[0]}"/>
+  <circle cx="132" cy="104" r="7.5" fill="${P[2]}"/><circle cx="168" cy="104" r="7.5" fill="${P[2]}"/>
+  <circle cx="132" cy="104" r="17" fill="${P[2]}" opacity=".35"/><circle cx="168" cy="104" r="17" fill="${P[2]}" opacity=".35"/>
+  <path d="M128 140 Q150 128 172 140" fill="none" stroke="${P[2]}" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+  ${acc}
+  <g fill="#ffffff" opacity=".9"><circle cx="52" cy="210" r="5"/><circle cx="248" cy="196" r="6"/>
+  <circle cx="76" cy="262" r="4"/><circle cx="228" cy="258" r="5"/><circle cx="40" cy="130" r="4"/><circle cx="262" cy="122" r="4"/></g>
+  <path d="M30 246 Q90 218 150 246 Q210 274 270 246" fill="none" stroke="#dff4ff" stroke-width="6" opacity=".55" stroke-linecap="round"/>
+  </svg>`;
+}
 function render(){
   renderRoute();renderTrain();
   $('scoreNum').textContent=G.score.toLocaleString();
   $('bestNum').textContent=G.best>0?'BEST '+G.best.toLocaleString():'';
-  $('hpNum').textContent=Math.max(0,G.hp);
+  $('hpNum').textContent=Math.max(0,G.hp);$('phpOrbN').textContent=Math.max(0,G.hp);
   $('hpbar').firstElementChild.style.width=clamp(G.hp/G.maxhp*100,0,100)+'%';
   const late=G.maxhp-G.hp;
-  $('hpWord').textContent=late<=0?'· ON TIME 定時':late<=8?`· ${late} MIN LATE`:late<=18?`· ${late} MIN LATE ⚠`:`· ${late} MIN LATE — CRITICAL`;
+  $('hpWord').textContent=late<=0?'· ON TIME':late<=8?`· ${late} MIN LATE`:late<=18?`· ${late} MIN LATE ⚠`:`· ${late} MIN LATE — CRITICAL`;
   $('hpWord').style.color=late>18?'#ff7a5c':'';
   $('satNum').textContent=G.sat;
   $('satbar').firstElementChild.style.width=clamp(G.sat/30*100,0,100)+'%';
-  $('satNote').textContent=G.sat>0?`halves to ${Math.floor(G.sat/2)} next turn`:'';
-  let sh=`<span style="font-size:13px;letter-spacing:.2em;color:var(--mut)">STAMPS 検札</span>`;
+  $('satFace').textContent=G.sat>=12?'😄':G.sat>=5?'😊':G.sat>0?'😐':'😟';document.getElementById('clockNeedle').setAttribute('transform',`rotate(${Math.round((1-G.hp/G.maxhp)*300-150)} 32 32)`);$('satNote').textContent=G.sat>0?`halves to ${Math.floor(G.sat/2)} next turn`:'';
+  let sh=`<span style="font-size:13px;letter-spacing:.2em;color:var(--mut)">STAMPS</span>`;
   for(let i=0;i<G.stampNeed;i++)sh+=`<span class="stampdot${i<G.stamps?' on':''} jp">検</span>`;
   sh+=`<span style="font-size:15px;color:var(--amber2)">${G.stamps>=G.stampNeed-1?'one more punch = COMBO!':
     'every '+G.stampNeed+'rd stamp: draw + Satisfaction'}</span>`;
@@ -830,10 +1195,10 @@ function render(){
     `<span class="keep" title="${KEEPS[k].x}">${KEEPS[k].i} ${KEEPS[k].n}</span>`).join('')
     :'<span style="color:var(--mut);font-size:14px">none yet — elites guard them</span>';
   const e=G.enemy;
-  if(e){$('eEmoji').textContent=e.i;$('eTag').textContent=e.tag;
+  if(e){if($('eEmoji').dataset.foe!==e.n){$('eEmoji').dataset.foe=e.n;$('eEmoji').innerHTML=enemySVG(G.station,e)}$('eTag').textContent=e.tag;
     $('ename').innerHTML=`${e.n}<span class="jp">${e.jp}</span>`;
     $('ehpbar').firstElementChild.style.width=clamp(e.hp/e.maxhp*100,0,100)+'%';
-    $('ehpnum').textContent=`${Math.max(0,e.hp)} / ${e.maxhp} HP`;
+    $('ehpnum').textContent=`${Math.max(0,e.hp)} / ${e.maxhp} HP`;$('ehpOrbN').textContent=Math.max(0,e.hp);
     const bd=[];
     if(e.block>0)bd.push(`<span class="badge" title="Absorbs your damage first">🛡️ Shield ${e.block}</span>`);
     if(e.str>0)bd.push(`<span class="badge bad" title="Its attacks hit harder">💪 Strength +${e.str}</span>`);
@@ -842,20 +1207,29 @@ function render(){
     if(G.weakP>0)bd.push(`<span class="badge bad" title="Your attacks deal 25% less">🥶 You: Weak ${G.weakP}</span>`);
     Object.keys(G.powers).forEach(p=>bd.push(`<span class="badge good">✦ Power: ${p}</span>`));
     $('ebadges').innerHTML=bd.join('')||'<span class="badge">no status effects</span>';
-    const mv=G.enemyHand[0];
-    if(mv){const[name,icon,kind,amt]=mv;let extra='';
-      if(kind==='atk'||kind==='atkweak'||kind==='drain'){
+    const shortOf=(kind,amt)=>({atk:`Attack ${amt}`,atkweak:`Attack ${amt} + Weak`,drain:`Attack ${amt}`,
+        buff:`+${amt} Strength`,shield:`+${amt} Delay Shield`,summon:'Trouble → discard'}[kind]);
+    const rows=G.enemyHand.slice(0,3).map((mv,i)=>{const[name,icon,kind,amt]=mv;let extra='';
+      if(i===0&&(kind==='atk'||kind==='atkweak'||kind==='drain')){
         const raw=amt+e.str-(e.weak>0?Math.floor((amt+e.str)*.25):0);
         const through=Math.max(0,raw-G.sat);
-        extra=through>0?` <span class="warn">→ ${through} through your Satisfaction!</span>`
-                        :` <span style="color:#8fe3da">→ fully absorbed ✓</span>`}
-      const short={atk:`Attack ${amt}`,atkweak:`Attack ${amt} + Weak`,drain:`Attack ${amt}`,
-        buff:`+${amt} Strength`,shield:`+${amt} Delay Shield`,summon:'Trouble card into your discard'}[kind];
-      $('intentTxt').innerHTML=`${icon} ${name}: ${short}${extra}`}
+        extra=through>0?` <span class="warn">→ ${through} through!</span>`
+                        :` <span style="color:#8fe3da">✓ absorbed</span>`}
+      return `<div class="dbrow${i===0?' now':''}"><span class="dbwhen">${['NOW','NEXT','THEN'][i]}</span>`+
+        `<span class="dbicon">${icon}</span><span class="dbname">${name}</span>`+
+        `<span class="dbval">${shortOf(kind,amt)}${extra}</span></div>`}).join('');
+    $('intentTxt').innerHTML=rows||'—';
     $('lethal').style.display=lethalNow()?'block':'none';
-    $('ehand').innerHTML=G.enemyHand.map((m,i)=>enemyCardHTML(m,i)).join('');
+    $('ehand').innerHTML=G.enemyHand.map((m,i)=>enemyCardHTML(m,i)).join('')+
+      '<div class="eslot">EMPTY</div>'.repeat(Math.max(0,5-G.enemyHand.length));
   }
   $('steamnum').textContent=`${G.steam} / ${G.steamMax}`;
+  $('steampips').innerHTML=Array.from({length:Math.max(G.steamMax,3)},(_,i)=>
+    `<span class="pip${i<G.steam?' on':''}"></span>`).join('');
+  $('turnstrip').innerHTML=`<span class="yt">✦ YOUR TURN · ${G.turn}</span>`+
+    `<span class="chain">STAMP CHAIN `+Array.from({length:G.stampNeed},(_,i)=>
+      `<span class="cdot${i<G.stamps?' on':''}">●</span>`).join('')+
+    (G.stamps>=G.stampNeed-1?' → COMBO!':' → stamp combo')+'</span>';
   $('needle').style.transform=`rotate(${-72+clamp(G.steam,0,6)/6*144}deg)`;
   $('drawNum').textContent=G.draw.length;$('discNum').textContent=G.discard.length;
   $('turnNum').textContent=G.turn;
@@ -928,7 +1302,7 @@ function dealDamage(raw,label){
   if(e.block>0){const absorbed=Math.min(e.block,left);e.block-=absorbed;left-=absorbed;
     if(absorbed)log(`<span class="sys">Delay Shield absorbs ${absorbed} of the ${label}.</span>`)}
   e.hp-=left;addScore(raw*4);
-  floater('-'+raw,700+ri(-40,90),196,'#ff9a7d',46);
+  floater('-'+raw,760+ri(-40,90),170,'#ff9a7d',52);
   const en=$('enemy');en.classList.remove('shake');void en.offsetWidth;en.classList.add('shake');
   AU.hit();
   if(STATIONS[G.station].kind==='boss')bossPhase();
@@ -944,12 +1318,25 @@ function bossPhase(){const e=G.enemy,frac=e.hp/e.maxhp;
     AU.hurt()}}
 function stampCombo(){
   G.stats.combos++;G.stamps-=G.stampNeed;
-  const slam=$('slam');slam.classList.remove('go');void slam.offsetWidth;slam.classList.add('go');
+  const slam=$('slam');slam.style.display='';slam.style.left='';slam.style.top='';
+  slam.style.width='';slam.style.height='';slam.style.margin='';slam.style.transform='';
+  slam.style.opacity='';slam.querySelector('.sj').style.fontSize='';
+  slam.classList.remove('go');void slam.offsetWidth;slam.classList.add('go');
+  const stage=$('stage');stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake');
+  const cols=['#f6ecd4','#ffd98a','#e4573d','#3fa7a0','#aef2ff'];
+  for(let i=0;i<30;i++){const b=document.createElement('div');b.className='confetti';
+    b.style.background=cols[i%cols.length];
+    const x=336+(Math.random()-.5)*90,y=320+(Math.random()-.5)*60;
+    b.style.left=x+'px';b.style.top=y+'px';$('floaters').appendChild(b);
+    const dx=(Math.random()-.5)*460,dy=120+Math.random()*260,rot=(Math.random()-.5)*720;
+    b.animate([{transform:'translate(0,0) rotate(0deg)',opacity:1},
+      {transform:`translate(${dx}px,${dy}px) rotate(${rot}deg)`,opacity:0}],
+      {duration:950+Math.random()*500,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>b.remove()}
   AU.stamp();setTimeout(()=>AU.chime(),140);
   drawCards(1);G.sat+=4;addScore(60+(G.keepsakes.includes('luckyticket')?40:0));
   log(`<b>検札 STAMP COMBO!</b> The whole carriage hears the punch. <span class="good">Draw 1, `+
       `+4 Satisfaction</span>, bonus passengers served.`);
-  floater('検札 COMBO!',640,330,'#ffd98a',44);
+  floater('検札 COMBO!',236,470,'#ffd98a',46);
   if(G.powers.grandtour&&G.enemy.hp>0)dealDamage(6,'Grand Tour stamp');
 }
 function playCard(i){
@@ -1062,7 +1449,18 @@ function showReward(fixed){
   else if(unowned.length&&(st.kind==='elite'||rnd()<.32))keep=pick(unowned);
   const next=STATIONS[G.station+1];
   showSheet(`
-   <h2>🚉 ${st.name} — Clear!<span class="jp">到着 ・ 報酬</span></h2>
+   <h2>🚉 ${st.name} — Clear!<span class="jp">到着 ・ 報酬</span></h2><div class="deskprops"><svg viewBox="0 0 160 110"><rect x="18" y="58" width="124" height="40" rx="10" fill="#c9a24e" stroke="#7a4a12" stroke-width="5"/>
+<rect x="52" y="18" width="56" height="46" rx="9" fill="#8a6d3b" stroke="#5a3a08" stroke-width="5"/>
+<circle cx="80" cy="78" r="15" fill="#fff3d6" stroke="#7a4a12" stroke-width="4"/>
+<text x="80" y="86" text-anchor="middle" font-size="19" fill="#a52a1c" font-weight="bold">検</text></svg>
+<svg viewBox="0 0 160 110"><path d="M34 44 h84 l-10 56 h-64Z" fill="#f6ecd4" stroke="#8a6d3b" stroke-width="5"/>
+<path d="M118 56 q34 4 24 28 q-8 18-32 12" fill="none" stroke="#8a6d3b" stroke-width="7"/>
+<ellipse cx="76" cy="44" rx="42" ry="9" fill="#b96a1e"/>
+<path d="M58 30 q-8-14 0-26 M82 30 q-8-14 0-26 M104 30 q-8-14 0-26" fill="none" stroke="#dff4ff" stroke-width="6" stroke-linecap="round" opacity=".85"/></svg>
+<svg viewBox="0 0 160 110"><circle cx="80" cy="52" r="46" fill="#ffe9b8" opacity=".35"/>
+<path d="M52 96 L62 40 h36 l10 56Z" fill="#2e2a26" stroke="#c9a24e" stroke-width="5"/>
+<rect x="64" y="48" width="32" height="38" rx="6" fill="#ffd98a"/>
+<path d="M62 40 Q80 16 98 40" fill="none" stroke="#c9a24e" stroke-width="6"/></svg></div>
    <div class="sub">The platform master stamps your logbook. Take <b>one new ticket</b> for your deck
      (keys <b>1–3</b>), or skip it and serve the waiting crowd instead.
      Next stop: <b>${next.name}</b> ${next.jp} at ${next.time}${next.kind==='rest'?' — the buffet car 🍱':
@@ -1156,15 +1554,48 @@ function ledgerHTML(){
     <div class="row"><span>PASSENGERS SERVED</span><b>${G.score.toLocaleString()}</b></div>
     <div class="row"><span>Best run</span><b>${Math.max(G.best,G.score).toLocaleString()}</b></div></div>`;
 }
+function featuredCardsHTML(){
+  const rank={rare:3,uncommon:2,power:2,common:1,trouble:0};
+  const seen=new Set(),pool=[];
+  G.deck.forEach(c=>{if(!seen.has(c.id)){seen.add(c.id);pool.push(c)}});
+  pool.sort((a,b)=>(rank[CARDS[b.id].r]-rank[CARDS[a.id].r])||(CARDS[b.id].c-CARDS[a.id].c));
+  const labels=['★ 車掌の切符','★ 検札済','★ 終着記念'];
+  return '<div class="featrow">'+pool.slice(0,3).map((c,i)=>
+    `<div class="featcard">${cardHTML(c)}<div class="ped">${labels[i]}</div></div>`).join('')+'</div>'}
 function victory(){
   G.screen='end';addScore(G.hp*10);saveBest();AU.whistle();setTimeout(()=>AU.chime(),350);
   log('<b>★ TERMINUS. Dawn over the snowfields; every passenger home.</b>','head');
   showSheet(`
-   <h2>🌅 TERMINUS — ON TIME!<span class="jp">終着駅 ・ 定時到着</span></h2>
+<div class="endscene"><svg viewBox="0 0 1240 292" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ab8d8"/><stop offset=".55" stop-color="#f2c98a"/><stop offset="1" stop-color="#f6ecd4"/></linearGradient></defs>
+<rect width="1240" height="292" fill="url(#dawn)"/>
+<circle cx="1030" cy="86" r="52" fill="#fff3d6"/><circle cx="1030" cy="86" r="86" fill="#ffe9b8" opacity=".45"/>
+<path d="M0 210 L220 130 L420 200 L640 120 L860 205 L1240 140 L1240 292 L0 292Z" fill="#8aa8c4"/>
+<path d="M0 248 Q620 214 1240 252 L1240 292 L0 292Z" fill="#eef5fc"/>
+<path d="M120 252 L120 96 Q620 8 1120 96 L1120 252" fill="none" stroke="#5a4632" stroke-width="22"/>
+<path d="M120 252 L120 96 Q620 8 1120 96 L1120 252" fill="none" stroke="#c9a24e" stroke-width="6"/>
+<g><path d="M470 252 L470 138 Q470 104 540 100 L700 100 Q770 104 770 138 L770 252Z" fill="#22365f" stroke="#0a1430" stroke-width="6"/>
+<rect x="500" y="124" width="96" height="70" rx="10" fill="#ffd98a" stroke="#0a1430" stroke-width="4"/>
+<rect x="644" y="124" width="96" height="70" rx="10" fill="#ffd98a" stroke="#0a1430" stroke-width="4"/>
+<circle cx="548" cy="176" r="17" fill="#3a2612"/><circle cx="692" cy="176" r="17" fill="#3a2612"/>
+<circle cx="620" cy="222" r="20" fill="#ffe9b8" stroke="#c9a24e" stroke-width="6"/>
+<rect x="470" y="238" width="300" height="14" fill="#c93a2e"/></g>
+<g fill="#22365f"><circle cx="300" cy="216" r="15"/><path d="M282 252 q4-28 18-28 q14 0 18 28Z"/>
+<circle cx="368" cy="208" r="15"/><path d="M350 252 q4-32 18-32 q14 0 18 32Z"/>
+<circle cx="884" cy="212" r="15"/><path d="M866 252 q4-30 18-30 q14 0 18 30Z"/>
+<circle cx="950" cy="220" r="15"/><path d="M932 252 q4-24 18-24 q14 0 18 24Z"/></g>
+<g stroke="#22365f" stroke-width="8" stroke-linecap="round"><path d="M292 226 L262 196 M310 226 L338 198 M876 222 L846 194 M894 222 L922 196"/></g>
+<g><path d="M150 70 Q620 130 1090 70" fill="none" stroke="#5a4632" stroke-width="4"/>
+<path d="M300 92 l16 30 l16-26Z" fill="#e4573d"/><path d="M470 104 l16 30 l16-26Z" fill="#3fa7a0"/>
+<path d="M640 108 l16 30 l16-26Z" fill="#f2b04e"/><path d="M810 102 l16 30 l16-26Z" fill="#7a4a8c"/>
+<path d="M960 88 l16 30 l16-26Z" fill="#e4573d"/></g></svg></div><h2>🌅 VICTORY — TERMINUS ON TIME!<span class="jp">終着駅 ・ 定時到着</span></h2>
    <div class="sub">The Whiteout breaks against the station glass. ${G.hp} minutes of slack to spare,
      a logbook full of stamps, and a carriage of sleeping passengers who never knew how close it was.
      <b>You kept the timetable, conductor.</b></div>
-   ${ledgerHTML()}
+   ${featuredCardsHTML()}
+   <div class="endflex"><div class="medal"><div class="ms">${G.score.toLocaleString()}</div>
+     <div class="ml">PASSENGERS<br>SERVED</div><div class="mk">${G.keepsakes.map(k=>KEEPS[k].i).join(' ')||'★'}</div></div>
+   ${ledgerHTML()}</div>
    <div style="margin-top:20px;display:flex;gap:14px;justify-content:center">
      <button class="bigbtn" id="againBtn" data-primary>🚂 Run it again (Enter)</button>
      <button class="ghostbtn" id="endDeckBtn">View final deck</button></div>`);
@@ -1177,11 +1608,27 @@ function defeat(){
   const st=STATIONS[G.station];
   log(`<b>✕ Punctuality exhausted at ${st.name}. The train stops in the snow.</b>`,'head');
   showSheet(`
-   <h2>🌨️ THE TRAIN STOPS HERE<span class="jp">運休 ・ 雪の中</span></h2>
+<div class="endscene"><svg viewBox="0 0 1240 292" preserveAspectRatio="xMidYMid slice">
+<rect width="1240" height="292" fill="#16264e"/>
+<circle cx="1080" cy="64" r="40" fill="#f6ecd4" opacity=".9"/>
+<path d="M0 200 L260 120 L520 195 L800 115 L1240 190 L1240 292 L0 292Z" fill="#22365f"/>
+<path d="M0 244 Q620 206 1240 248 L1240 292 L0 292Z" fill="#dfeaf6"/>
+<g transform="rotate(-2 620 200)"><rect x="330" y="140" width="580" height="104" rx="16" fill="#22365f" stroke="#0a1430" stroke-width="6"/>
+<path d="M320 140 Q620 96 920 140Z" fill="#eef5fc"/>
+<g fill="#ffd98a" stroke="#0a1430" stroke-width="4"><rect x="366" y="162" width="64" height="58" rx="9"/>
+<rect x="462" y="162" width="64" height="58" rx="9"/><rect x="558" y="162" width="64" height="58" rx="9"/>
+<rect x="654" y="162" width="64" height="58" rx="9"/><rect x="750" y="162" width="64" height="58" rx="9"/></g>
+<rect x="330" y="226" width="580" height="14" fill="#c93a2e"/></g>
+<path d="M250 262 Q620 226 990 262 L990 292 L250 292Z" fill="#eef5fc"/>
+<circle cx="620" cy="120" r="66" fill="#ffe9b8" opacity=".3"/>
+<g stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".7">
+<path d="M160 70 l-44 18 M420 50 l-48 20 M760 66 l-44 18 M1020 120 l-48 20 M260 150 l-44 18"/></g></svg></div><h2>🌨️ THE TRAIN STOPS HERE<span class="jp">運休 ・ 雪の中</span></h2>
    <div class="sub">At <b>${st.name}</b> the delay finally wins. You wrap the passengers in blankets,
      pour the last of the tea, and write the report by lantern light. The next conductor
      will read your logbook — and do better.</div>
-   ${ledgerHTML()}
+   <div class="endflex"><div class="medal"><div class="ms">${G.score.toLocaleString()}</div>
+     <div class="ml">PASSENGERS<br>SERVED</div><div class="mk">🕐</div></div>
+   ${ledgerHTML()}</div>
    <div style="margin-top:20px"><button class="bigbtn" id="againBtn" data-primary>🚂 Next night, next train (Enter)</button></div>`);
   $('againBtn').addEventListener('click',startRun);render();
 }
@@ -1277,10 +1724,10 @@ function stageCover(){
   log('<span class="sys">Turn 4. Next: <b>💨 White Gust</b> — but the LETHAL tag says finish it now.</span>');
   render();$('banner').style.display='none';$('log').scrollTop=0;
   const slam=$('slam');slam.style.display='flex';
-  slam.style.left='51%';slam.style.top='50.5%';slam.style.width='172px';slam.style.height='172px';
-  slam.style.margin='-86px 0 0 -86px';slam.style.transform='rotate(-13deg)';
-  slam.style.opacity='.9';slam.querySelector('.sj').style.fontSize='50px';
-  [['-13',584,132,'#ff9a7d',50],['+11 😊',196,502,'#8fe3da',36]].forEach(([t,x,y,c,s])=>{
+  slam.style.left='36.5%';slam.style.top='29%';slam.style.width='150px';slam.style.height='150px';
+  slam.style.margin='-75px 0 0 -75px';slam.style.transform='rotate(-13deg)';
+  slam.style.opacity='.94';slam.querySelector('.sj').style.fontSize='44px';
+  [['-13',528,282,'#ff9a7d',54],['+11 😊',306,468,'#8fe3da',36]].forEach(([t,x,y,c,s])=>{
     const el=document.createElement('div');el.className='floater';el.textContent=t;
     el.style.cssText=`left:${x}px;top:${y}px;color:${c};font-size:${s}px;animation:none;opacity:1`;
     $('floaters').appendChild(el)});
@@ -1310,6 +1757,7 @@ renderTrain();renderRoute();
 $('titleCards').innerHTML=
   `<div style="zoom:.8;transform:rotate(-3deg)">${cardHTML(inst('goldenpunch'))}<div class="cap">YOUR TICKETS — punch &amp; stamp</div></div>
    <div style="zoom:.8">${cardHTML(inst('punchpour'))}<div class="cap">検札 STAMP COMBOS</div></div>
+   <div style="zoom:.8;transform:rotate(1.5deg)">${cardHTML(inst('curtain'))}<div class="cap">SATISFACTION — absorb delay</div></div>
    <div style="zoom:.8;transform:rotate(3deg)">${enemyCardHTML(STATIONS[7].foe.moves[0],0)}<div class="cap">THEIR TROUBLE — always face-up</div></div>`;
 $('titleFoot').innerHTML+=G.best>0?`<br>Best run so far: <b>${G.best.toLocaleString()} passengers served</b>`:'';
 const shot=params.get('shot');
@@ -1319,7 +1767,7 @@ else if(shot==='victory')stageEnd(true);
 else if(shot==='defeat')stageEnd(false);
 else{$('battleUI').classList.add('off');$('titleScr').classList.add('on');G.screen='title';
   if(!G.deck.length)G.deck=STARTER.map(inst)}
-window.__game={G,CARDS,STATIONS,KEEPS,startRun,playCard,endTurn,lethalNow,version:'1.0'};
+window.__game={G,CARDS,STATIONS,KEEPS,startRun,playCard,endTurn,lethalNow,version:'2.0'};
 </script>
 </body>
 </html>
